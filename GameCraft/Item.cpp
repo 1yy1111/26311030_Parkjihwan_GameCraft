@@ -100,6 +100,11 @@ void Item::SetTexture(int textureId)
     m_txItem = textureId;
 }
 
+void Item::SetType(ItemType type)
+{
+    m_type = type;
+}
+
 bool Item::IsOutOfScreen() const
 {
     return ITEM_END_Y <= m_posY;

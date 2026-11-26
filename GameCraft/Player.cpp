@@ -3,15 +3,13 @@
 #include "GameInput.h"
 #include <glc2d.h>
 #include <algorithm>
+#include <cmath>
 
 namespace
 {
     constexpr float PLAYER_MIN_X{ -15.0f };
     constexpr float PLAYER_MAX_X{ 870.0f };
-    constexpr float PLAYER_Y{ 450.0f }; 
-
-    constexpr float SPEED_BOOST_DURATION{ 5.0f };
-    constexpr float SPEED_BOOST_MULTIPLIER{ 1.5f };
+    constexpr float PLAYER_Y{ 450.0f };
 }
 
 int Player::Init()
@@ -33,14 +31,15 @@ int Player::Init()
     m_posX = (g2_GetScnW() - playerWidth) / 2.0f;
     m_posY = PLAYER_Y;
 
-    m_speedBoostTimer = 0.0f;
-    m_isSpeedBoostActive = false;
+    m_buffManager.Clear();
 
     return 0;
 }
 
 void Player::Destroy()
 {
+    m_buffManager.Clear();
+
     if (0 <= m_txPlayer)
     {
         g2_TextureRelease(m_txPlayer);
@@ -52,20 +51,21 @@ int Player::Update()
 {
     float deltaTime{ g_pApp->GetDeltaTime() / 1000.0f };
 
-    float speedMultiplier{ 1.0f };
+    m_buffManager.Update(deltaTime);
 
-    if (m_isSpeedBoostActive)
-    {
-        speedMultiplier = SPEED_BOOST_MULTIPLIER;
-    }
+    float speedMultiplier = m_buffManager.GetSpeedMultiplier();
 
     if (GetGameInput()->IsMoveLeft())
     {
+        m_buffManager.RemoveBuff(BuffType::Invincible);
+
         Move(-1.0f, deltaTime * speedMultiplier);
     }
 
     if (GetGameInput()->IsMoveRight())
     {
+        m_buffManager.RemoveBuff(BuffType::Invincible);
+
         Move(1.0f, deltaTime * speedMultiplier);
     }
 
@@ -74,45 +74,37 @@ int Player::Update()
     return 0;
 }
 
-
 int Player::Render()
 {
     VEC2 position{ m_posX, m_posY };
     VEC2 scale{ m_scale, m_scale };
 
-    g2_Draw2D(m_txPlayer, nullptr, &position, &scale);
+    DWORD color{ 0xFFFFFFFF };
+
+    if (m_buffManager.HasBuff(BuffType::Invincible))
+    {
+        float remainingTime = m_buffManager.GetRemainingTime(BuffType::Invincible);
+
+        float pulse{ (std::sin(remainingTime * 8.0f) + 1.0f) / 2.0f };
+
+        DWORD green{ static_cast<DWORD>(180.0f + 65.0f * pulse) };
+        DWORD blue{ static_cast<DWORD>(40.0f + 100.0f * pulse) };
+
+        color = 0xFFFF0000 | (green << 8) | blue;
+    }
+
+    g2_Draw2D(m_txPlayer, nullptr, &position, &scale,
+        nullptr, 0.0f, color);
 
     return 0;
 }
 
-void Player::ActivateSpeedBoost()
+BuffManager& Player::GetBuffManager()
 {
-    m_speedBoostTimer = SPEED_BOOST_DURATION;
-    m_isSpeedBoostActive = true;
+    return m_buffManager;
 }
 
-void Player::UpdateSpeedBoost(float deltaTime)
+const BuffManager& Player::GetBuffManager() const
 {
-    if (!m_isSpeedBoostActive)
-    {
-        return;
-    }
-
-    m_speedBoostTimer -= deltaTime;
-
-    if (m_speedBoostTimer <= 0.0f)
-    {
-        m_speedBoostTimer = 0.0f;
-        m_isSpeedBoostActive = false;
-    }
-}
-
-bool Player::IsSpeedBoostActive() const
-{
-    return m_isSpeedBoostActive;
-}
-
-float Player::GetSpeedBoostRemainingTime() const
-{
-    return m_speedBoostTimer;
+    return m_buffManager;
 }

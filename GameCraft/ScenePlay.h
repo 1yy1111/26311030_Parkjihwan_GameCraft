@@ -3,9 +3,9 @@
 #include "Player.h"
 #include "SpawnManager.h"
 #include "BowlingBall.h"
+#include "Item.h"
 #include <vector>
 #include <memory>
-#include "Item.h"
 
 class ScenePlay : public GameScene
 {
@@ -32,6 +32,7 @@ private:
     std::vector<std::unique_ptr<Item>> m_items{};
 
     int m_txSpeedItem{ -1 };
+    int m_txInvincibleItem{ -1 };
 
     int m_txStraightBall{ -1 };
     int m_txCurveBall{ -1 };

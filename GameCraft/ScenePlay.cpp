@@ -1,10 +1,11 @@
 #include "ScenePlay.h"
 #include "CollisionManager.h"
-#include <glc2d.h>
 #include "App.h"
 #include "GameInput.h"
+#include "SpeedBuff.h"
+#include "InvincibleBuff.h"
 #include <algorithm>
-
+#include <glc2d.h>
 
 int ScenePlay::Init()
 {
@@ -33,9 +34,12 @@ int ScenePlay::Init()
     // 텍스처 로드
     m_txStraightBall = g2_TextureLoad("resource/Texture/Ball/ball_red_roll.png", 0);
     m_txCurveBall = g2_TextureLoad("resource/Texture/Ball/ball_green_roll.png", 0);
-    m_txSpeedItem = g2_TextureLoad("resource/Texture/Item/item_speed.png", 0);
 
-    if (0 > m_txStraightBall || 0 > m_txCurveBall || 0 > m_txSpeedItem)
+    m_txSpeedItem = g2_TextureLoad("resource/Texture/Item/item_speed.png", 0);
+    m_txInvincibleItem = g2_TextureLoad("resource/Texture/Item/item_invincible.png", 0);
+
+    if (0 > m_txStraightBall || 0 > m_txCurveBall ||
+        0 > m_txSpeedItem || 0 > m_txInvincibleItem)
     {
         return -1;
     }
@@ -103,6 +107,12 @@ void ScenePlay::Destroy()
         m_txSpeedItem = -1;
     }
 
+    if (0 <= m_txInvincibleItem)
+    {
+        g2_TextureRelease(m_txInvincibleItem);
+        m_txInvincibleItem = -1;
+    }
+
     if (0 <= m_itemPickupSound)
     {
         g2_SoundRelease(m_itemPickupSound);
@@ -144,9 +154,7 @@ int ScenePlay::Update()
     m_survivalTime += deltaTime;
     m_score = static_cast<int>(m_survivalTime);
 
-    // 아이템 효과 지속시간 갱신
-    m_player.UpdateSpeedBoost(deltaTime);
-    
+    // 아이템 효과 지속시간 갱신    
     if (0 > m_player.Update())
     {
         return -1;
@@ -255,13 +263,15 @@ int ScenePlay::Render()
         );
     }
 
-    if (m_player.IsSpeedBoostActive())
+    const BuffManager& buffManager = m_player.GetBuffManager();
+
+    if (buffManager.HasBuff(BuffType::Invincible))
     {
-        VEC2 itemPos{ 925.0f, 20.0f };
+        VEC2 itemPos{ 835.0f, 20.0f };
         VEC2 itemScale{ 0.5f, 0.5f };
 
         g2_Draw2D(
-            m_txSpeedItem,
+            m_txInvincibleItem,
             nullptr,
             &itemPos,
             &itemScale
@@ -269,10 +279,10 @@ int ScenePlay::Render()
 
         g2_FontDrawText(
             m_scoreFont,
-            { 925, 90 },
-            0xFFFFFFFF,
+            { 835, 90 },
+            0xFFFFD700,
             "%.1fs",
-            m_player.GetSpeedBoostRemainingTime()
+            buffManager.GetRemainingTime(BuffType::Invincible)
         );
     }
 
@@ -314,7 +324,8 @@ int ScenePlay::UpdateBalls()
             return -1;
         }
 
-        if (CollisionManager::CheckPlayerBall(m_player, *ball))
+        if (!m_player.GetBuffManager().HasBuff(BuffType::Invincible) &&
+            CollisionManager::CheckPlayerBall(m_player, *ball))
         {
             m_isCollision = true;
             m_collisionTimer = 0.0f;
@@ -330,7 +341,7 @@ int ScenePlay::UpdateBalls()
         }
     }
 
-    // 화면 아래로 지나간 공 제거
+    // 화면 밖으로 나간 공 제거
     m_balls.erase(
         std::remove_if(
             m_balls.begin(),
@@ -363,7 +374,19 @@ int ScenePlay::SpawnItem()
         return -1;
     }
 
-    item->SetTexture(m_txSpeedItem);
+    switch (item->GetType())
+    {
+    case ItemType::Speed:
+        item->SetTexture(m_txSpeedItem);
+        break;
+
+    case ItemType::Invincible:
+        item->SetTexture(m_txInvincibleItem);
+        break;
+
+    default:
+        return -1;
+    }
 
     if (0 > item->Init())
     {
@@ -374,7 +397,6 @@ int ScenePlay::SpawnItem()
 
     return 0;
 }
-
 
 int ScenePlay::UpdateItems()
 {
@@ -394,9 +416,18 @@ int ScenePlay::UpdateItems()
             {
                 if (CollisionManager::CheckPlayerItem(m_player, *item))
                 {
-                    if (ItemType::Speed == item->GetType())
+                    switch (item->GetType())
                     {
-                        m_player.ActivateSpeedBoost();
+                    case ItemType::Speed:
+                        m_player.GetBuffManager().AddBuff( std::make_unique<SpeedBuff>() );
+                        break;
+
+                    case ItemType::Invincible:
+                        m_player.GetBuffManager().AddBuff( std::make_unique<InvincibleBuff>() );
+                        break;
+
+                    default:
+                        break;
                     }
 
                     g2_SoundReset(m_itemPickupSound);

@@ -17,6 +17,8 @@ public:
     int Render() override;
 
     void SetTexture(int textureId);
+    void SetType(ItemType type);
+
     bool IsOutOfScreen() const;
 
     ItemType GetType() const;

@@ -120,13 +120,25 @@ bool SpawnManager::CanSpawnItem() const
     return m_itemSpawnInterval <= m_itemSpawnTimer;
 }
 
+std::unique_ptr<Item> SpawnManager::CreateItem()
+{
+    std::unique_ptr<Item> item = std::make_unique<Item>();
+
+    std::uniform_int_distribution<int> randomType{ 0, 1 };
+
+    if (0 == randomType(randomEngine))
+    {
+        item->SetType(ItemType::Speed);
+    }
+    else
+    {
+        item->SetType(ItemType::Invincible);
+    }
+
+    return item;
+}
+
 void SpawnManager::ResetItemSpawnTimer()
 {
     m_itemSpawnTimer = 0.0f;
 }
-
-std::unique_ptr<Item> SpawnManager::CreateItem()
-{
-    return std::make_unique<Item>();
-}
-

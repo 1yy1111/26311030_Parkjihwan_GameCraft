@@ -1,5 +1,6 @@
 #pragma once
 #include "Character.h"
+#include "BuffManager.h"
 
 class Player : public Character
 {
@@ -9,15 +10,11 @@ public:
     int Update() override;
     int Render() override;
 
-    void ActivateSpeedBoost();
-    void UpdateSpeedBoost(float deltaTime);
-
-    bool IsSpeedBoostActive() const;
-    float GetSpeedBoostRemainingTime() const;
+    BuffManager& GetBuffManager();
+    const BuffManager& GetBuffManager() const;
 
 private:
     int m_txPlayer{ -1 };
 
-    float m_speedBoostTimer{};
-    bool m_isSpeedBoostActive{};
+    BuffManager m_buffManager;
 };
