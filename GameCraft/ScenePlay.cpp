@@ -125,10 +125,12 @@ int ScenePlay::Update()
 
     m_shootEffect.Update(deltaTime);
 
-    // 충돌 후 결과 화면 전환
+    // 충돌 후 피격 애니메이션 및 결과 화면 전환
     if (m_isCollision)
     {
         m_collisionTimer += deltaTime;
+
+        m_player.UpdateHit(deltaTime);
 
         if (m_collisionTimer >= 0.5f)
         {
@@ -266,6 +268,9 @@ int ScenePlay::UpdateBalls()
         {
             m_isCollision = true;
             m_collisionTimer = 0.0f;
+
+            // 플레이어 피격 애니메이션 시작
+            m_player.StartHit(ball->GetPosX());
 
             g_pApp->SetFinalScore(m_score);
 

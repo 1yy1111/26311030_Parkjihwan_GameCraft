@@ -23,6 +23,9 @@ public:
 
     float GetCenterX() const;
 
+    void StartHit(float ballX);
+    void UpdateHit(float deltaTime);
+
 private:
     int m_txPlayerGun{ -1 };
 
@@ -30,4 +33,8 @@ private:
     Gun m_gun{};
 
     bool m_hasInvincibleItem{};
+
+    float m_hitTimer{};
+    float m_hitDirection{ 1.0f };
+    float m_rotationAngle{};
 };
