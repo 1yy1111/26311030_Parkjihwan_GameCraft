@@ -13,6 +13,17 @@ namespace
 {
     std::mt19937 randomEngine{ std::random_device{}() };
 
+    // 볼링공 등장 시간
+    constexpr float CURVE_UNLOCK_TIME{ 5.0f };
+    constexpr float ZIGZAG_UNLOCK_TIME{ 10.0f };
+    constexpr float BOUNCE_UNLOCK_TIME{ 15.0f };
+
+    // 볼링공 등장 가중치
+    constexpr int STRAIGHT_BALL_WEIGHT{ 10 };
+    constexpr int CURVE_BALL_WEIGHT{ 8 };
+    constexpr int ZIGZAG_BALL_WEIGHT{ 6 };
+    constexpr int BOUNCE_BALL_WEIGHT{ 10 };
+
     // 아이템 생성 설정
     constexpr float ITEM_SPAWN_CHANCE{ 0.2f };
     constexpr float ITEM_PITY_TIME{ 10.0f };
@@ -59,25 +70,35 @@ void SpawnManager::UpdateSpawnInterval()
     float minInterval{};
     float maxInterval{};
 
-    if (m_survivalTime < 10.0f)
+    if (m_survivalTime < 5.0f)
     {
-        minInterval = 0.9f;
-        maxInterval = 1.3f;
+        minInterval = 0.7f;
+        maxInterval = 1.0f;
+    }
+    else if (m_survivalTime < 10.0f)
+    {
+        minInterval = 0.6f;
+        maxInterval = 0.9f;
+    }
+    else if (m_survivalTime < 15.0f)
+    {
+        minInterval = 0.5f;
+        maxInterval = 0.8f;
     }
     else if (m_survivalTime < 30.0f)
     {
-        minInterval = 0.9f;
-        maxInterval = 1.3f;
+        minInterval = 0.4f;
+        maxInterval = 0.7f;
     }
     else if (m_survivalTime < 60.0f)
     {
-        minInterval = 0.75f;
-        maxInterval = 1.1f;
+        minInterval = 0.3f;
+        maxInterval = 0.6f;
     }
     else
     {
-        minInterval = 0.65f;
-        maxInterval = 0.95f;
+        minInterval = 0.25f;
+        maxInterval = 0.5f;
     }
 
     std::uniform_real_distribution<float> randomInterval{ minInterval, maxInterval };
@@ -87,23 +108,39 @@ void SpawnManager::UpdateSpawnInterval()
 
 std::unique_ptr<BowlingBall> SpawnManager::CreateBall(float survivalTime, const TextureManager& textureManager)
 {
-    int type{3};
+    int type{};
 
-    if (60.0f <= survivalTime)
+    // 생존 시간에 따른 볼링공 등장 종류 결정
+    if (BOUNCE_UNLOCK_TIME <= survivalTime)
     {
-        std::discrete_distribution<int> randomType{ 10, 8, 6, 20 };
+        std::discrete_distribution<int> randomType
+        {
+            STRAIGHT_BALL_WEIGHT,
+            CURVE_BALL_WEIGHT,
+            ZIGZAG_BALL_WEIGHT,
+            BOUNCE_BALL_WEIGHT
+        };
 
         type = randomType(randomEngine);
     }
-    else if (45.0f <= survivalTime)
+    else if (ZIGZAG_UNLOCK_TIME <= survivalTime)
     {
-        std::discrete_distribution<int> randomType{ 10, 8, 6 };
+        std::discrete_distribution<int> randomType
+        {
+            STRAIGHT_BALL_WEIGHT,
+            CURVE_BALL_WEIGHT,
+            ZIGZAG_BALL_WEIGHT
+        };
 
         type = randomType(randomEngine);
     }
-    else if (30.0f <= survivalTime)
+    else if (CURVE_UNLOCK_TIME <= survivalTime)
     {
-        std::discrete_distribution<int> randomType{ 10, 8 };
+        std::discrete_distribution<int> randomType
+        {
+            STRAIGHT_BALL_WEIGHT,
+            CURVE_BALL_WEIGHT
+        };
 
         type = randomType(randomEngine);
     }

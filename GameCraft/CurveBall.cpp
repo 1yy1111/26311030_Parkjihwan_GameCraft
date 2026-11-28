@@ -7,8 +7,8 @@ namespace
 {
     constexpr float PI{ 3.14159265f };
 
-    constexpr float BALL_MIN_X{ 300.0f };
-    constexpr float BALL_MAX_X{ 724.0f };
+    constexpr float BALL_MIN_X{ 140.0f };
+    constexpr float BALL_MAX_X{ 884.0f };
 
     constexpr float CURVE_MIN_AMOUNT{ 50.0f };
     constexpr float CURVE_MAX_AMOUNT{ 90.0f };
@@ -19,7 +19,7 @@ namespace
 int CurveBall::Init()
 {
     m_speed = 264.0f;
-    m_sizeMultiplier = 0.9f;
+    m_sizeMultiplier = 0.8f;
 
     if (0 > BowlingBall::Init())
     {

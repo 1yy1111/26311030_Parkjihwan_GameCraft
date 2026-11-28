@@ -9,8 +9,8 @@ namespace
     constexpr float PI{ 3.14159265f };
 
     // 좌우 이동 범위
-    constexpr float BALL_MIN_X{ 160.0f };
-    constexpr float BALL_MAX_X{ 864.0f };
+    constexpr float BALL_MIN_X{ 100.0f };
+    constexpr float BALL_MAX_X{ 924.0f };
 
     // 바운스 높이
     constexpr float MIN_BOUNCE_HEIGHT{ 5.0f };

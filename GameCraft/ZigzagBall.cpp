@@ -6,14 +6,14 @@
 
 namespace
 {
-	// 레인 너비
+    // 레인 좌우 이동 범위
     constexpr float LANE_MIN_HALF_WIDTH{ 62.0f };
     constexpr float LANE_MAX_HALF_WIDTH{ 442.0f };
 
-    // 공 반지름
+    // 볼링공 반지름
     constexpr float BALL_RADIUS{ 100.0f };
 
-	// 지그재그 공의 좌우 이동량 범위
+    // 지그재그 이동량
     constexpr float ZIGZAG_MIN_AMOUNT{ 1.5f };
     constexpr float ZIGZAG_MAX_AMOUNT{ 3.5f };
 
@@ -23,7 +23,7 @@ namespace
 int ZigzagBall::Init()
 {
     m_speed = 204.0f;
-    m_sizeMultiplier = 0.8f;
+    m_sizeMultiplier = 0.7f;
 
     if (0 > BowlingBall::Init())
     {
@@ -64,11 +64,15 @@ void ZigzagBall::UpdateMovement(float progress)
         (LANE_MAX_HALF_WIDTH - LANE_MIN_HALF_WIDTH) * progress
     };
 
+    // 공 크기를 고려한 이동 가능 범위
     float radius{ BALL_RADIUS * m_scale };
 
     halfWidth = (std::max)(0.0f, halfWidth - radius);
 
+    // 0~2 사이에서 반복되는 이동 값
     float phase = std::fmod(0.5f + progress * m_zigzagAmount, 2.0f);
+
+    // 삼각파 계산 (-1 ~ 1)
     float zigzag
     {
         phase <= 1.0f

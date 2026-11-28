@@ -7,8 +7,7 @@
 
 namespace
 {
-    constexpr float PLAYER_MIN_X{ -15.0f };
-    constexpr float PLAYER_MAX_X{ 870.0f };
+    constexpr float PLAYER_LANE_MARGIN{ 110.0f };
     constexpr float PLAYER_Y{ 450.0f };
 }
 
@@ -68,7 +67,14 @@ int Player::Update()
         Move(1.0f, deltaTime * speedMultiplier);
     }
 
-    m_posX = std::clamp(m_posX, PLAYER_MIN_X, PLAYER_MAX_X);
+    // 플레이어 중심을 기준으로 좌우 이동 범위 제한
+    float playerWidth{ g2_TextureWidth(m_txPlayer) * m_scale };
+    float halfWidth{ playerWidth / 2.0f };
+
+    float minX{ PLAYER_LANE_MARGIN - halfWidth };
+    float maxX{ g2_GetScnW() - PLAYER_LANE_MARGIN - halfWidth };
+
+    m_posX = std::clamp(m_posX, minX, maxX);
 
     return 0;
 }

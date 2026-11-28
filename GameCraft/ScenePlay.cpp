@@ -120,10 +120,11 @@ int ScenePlay::Update()
         return 0;
     }
 
+    // 생존 시간 및 점수 갱신
     m_survivalTime += deltaTime;
     m_score = static_cast<int>(m_survivalTime);
 
-    // 아이템 효과 지속시간 갱신    
+    // 플레이어 업데이트
     if (0 > m_player.Update())
     {
         return -1;
@@ -132,20 +133,8 @@ int ScenePlay::Update()
     // 생성 타이머 갱신
     m_spawnManager.Update(deltaTime, m_survivalTime);
 
-    // 처음 10초는 공 하나씩 생성
-    if (m_survivalTime < 10.0f)
-    {
-        if (m_balls.empty())
-        {
-            if (0 > SpawnBall())
-            {
-                return -1;
-            }
-        }
-
-        m_spawnManager.ResetSpawnTimer();
-    }
-    else if (m_spawnManager.CanSpawn())
+    // 볼링공 생성
+    if (m_spawnManager.CanSpawn())
     {
         if (0 > SpawnBall())
         {
@@ -175,6 +164,7 @@ int ScenePlay::Update()
         return -1;
     }
 
+    // 아이템 업데이트 및 충돌 처리
     if (!m_isCollision && 0 > UpdateItems())
     {
         return -1;

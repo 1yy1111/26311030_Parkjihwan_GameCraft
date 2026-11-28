@@ -1,18 +1,20 @@
-
 #include "StraightBall.h"
 #include <glc2d.h>
 #include <random>
 
 namespace
 {
-    constexpr float BALL_MIN_X{ 160.0f };
-    constexpr float BALL_MAX_X{ 864.0f };
+    constexpr float BALL_MIN_X{ 100.0f };
+    constexpr float BALL_MAX_X{ 924.0f };
 
     std::mt19937 randomEngine{ std::random_device{}() };
 }
 
 int StraightBall::Init()
 {
+    m_speed = 240.0f;
+    m_sizeMultiplier = 0.85f;
+
     if (0 > BowlingBall::Init())
     {
         return -1;
