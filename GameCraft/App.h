@@ -3,6 +3,7 @@
 #include "GameTime.h"
 #include "GraphicEngine.h"
 #include "GameScene.h"
+#include "ResourceManager.h"
 
 class GameInput;
 
@@ -27,6 +28,9 @@ public:
 	void SetFinalScore(int score);
 	int GetFinalScore() const;
 
+	ResourceManager& GetResourceManager();
+	const ResourceManager& GetResourceManager() const;
+
 protected:
 	GraphicEngine::GAME_WINDOW m_gameWin
 	{
@@ -37,9 +41,10 @@ protected:
 		1.0f
 	};
 
-	GraphicEngine m_graphicEngine{};
-	GameTime	m_gameTime		 {};
-	GameInput*	m_pGameInput	 {};
+	GraphicEngine	m_graphicEngine{};
+	ResourceManager m_resourceManager{};
+	GameTime		m_gameTime		 {};
+	GameInput*		m_pGameInput	 {};
 
 	std::vector<GameScene*> m_sceneList;
 	GameScene* m_pGameScene		{};

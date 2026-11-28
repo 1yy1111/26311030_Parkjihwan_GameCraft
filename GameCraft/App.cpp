@@ -39,6 +39,13 @@ int App::Init()
 
     m_graphicEngine.SetColor(0xFF006699);
 
+    // 리소스 초기화
+    if (0 > m_resourceManager.Init())
+    {
+        Destroy();
+        return -2;
+    }
+
     // GameTime 초기화
     m_gameTime.Init();
 
@@ -46,14 +53,14 @@ int App::Init()
     if (0 > m_pGameInput->Init())
     {
         Destroy();
-        return -2;
+        return -3;
     }
 
     // GameScene 초기화
     if (0 > m_pGameScene->Init())
     {
         Destroy();
-        return -3;
+        return -4;
     }
 
     return 0;
@@ -74,13 +81,13 @@ void App::Destroy()
 
     m_sceneList.clear();
 
-    GameScene::ReleaseResources();
-
     if (nullptr != m_pGameInput)
     {
         delete m_pGameInput;
         m_pGameInput = nullptr;
     }
+
+    m_resourceManager.Destroy();
 
     m_graphicEngine.Destroy();
 }
@@ -163,4 +170,14 @@ void App::SetFinalScore(int score)
 int App::GetFinalScore() const
 {
     return m_finalScore;
+}
+
+ResourceManager& App::GetResourceManager()
+{
+    return m_resourceManager;
+}
+
+const ResourceManager& App::GetResourceManager() const
+{
+    return m_resourceManager;
 }

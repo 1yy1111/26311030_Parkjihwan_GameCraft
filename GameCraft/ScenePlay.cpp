@@ -33,35 +33,26 @@ int ScenePlay::Init()
         return -1;
     }
 
-    // 텍스처 로드
-    m_txStraightBall = g2_TextureLoad("resource/Texture/Ball/ball_red_roll.png", 0);
-    m_txCurveBall = g2_TextureLoad("resource/Texture/Ball/ball_green_roll.png", 0);
+    const ResourceManager& resourceManager = g_pApp->GetResourceManager();
 
-    m_txSpeedItem = g2_TextureLoad("resource/Texture/Item/item_speed.png", 0);
-    m_txInvincibleItem = g2_TextureLoad("resource/Texture/Item/item_invincible.png", 0);
+    const TextureManager& textureManager = resourceManager.GetTextureManager();
+    const SoundManager& soundManager = resourceManager.GetSoundManager();
+    const FontManager& fontManager = resourceManager.GetFontManager();
+
+    // 텍스처 가져오기
+    m_txStraightBall = textureManager.Get(TextureType::StraightBallRoll);
+    m_txCurveBall = textureManager.Get(TextureType::CurveBallRoll);
+
+    m_txSpeedItem = textureManager.Get(TextureType::SpeedItem);
+    m_txInvincibleItem = textureManager.Get(TextureType::InvincibleItem);
+    m_txGunItem = textureManager.Get(TextureType::GunItem);
+
+    // 폰트 가져오기
+    m_scoreFont = fontManager.Get(FontType::Score);
 
     if (0 > m_txStraightBall || 0 > m_txCurveBall ||
-        0 > m_txSpeedItem || 0 > m_txInvincibleItem)
-    {
-        return -1;
-    }
-
-    // 폰트 생성
-    m_scoreFont = g2_FontCreate("Neo둥근모", 24);
-
-    // 효과음 로드
-    m_gameOverSound = g2_SoundLoad("resource/Sound/SFX/game_over.mp3");
-    m_itemPickupSound = g2_SoundLoad("resource/Sound/SFX/item_pickup.mp3");
-
-    if (0 > m_gameOverSound || 0 > m_itemPickupSound)
-    {
-        return -1;
-    }
-
-    m_txGunItem = g2_TextureLoad("resource/Texture/Item/item_gun.png", 0);
-    m_gunShootSound = g2_SoundLoad("resource/Sound/SFX/gun_shoot.mp3");
-
-    if (0 > m_txGunItem || 0 > m_gunShootSound)
+        0 > m_txSpeedItem || 0 > m_txInvincibleItem ||
+        0 > m_txGunItem || 0 > m_scoreFont)
     {
         return -1;
     }
@@ -76,10 +67,9 @@ int ScenePlay::Init()
     }
 
     // BGM 재생
-    if (!g2_SoundIsPlaying(m_bgm))
+    if (!soundManager.IsPlaying(SoundType::BGM))
     {
-        g2_SoundReset(m_bgm);
-        g2_SoundPlay(m_bgm, true);
+        soundManager.Play(SoundType::BGM, true);
     }
 
     return 0;
@@ -91,55 +81,18 @@ void ScenePlay::Destroy()
     m_balls.clear();
     m_items.clear();
 
-    if (0 <= m_txStraightBall)
-    {
-        g2_TextureRelease(m_txStraightBall);
-        m_txStraightBall = -1;
-    }
-
-    if (0 <= m_txCurveBall)
-    {
-        g2_TextureRelease(m_txCurveBall);
-        m_txCurveBall = -1;
-    }
-
     m_player.Destroy();
 
-    if (0 <= m_gameOverSound)
-    {
-        g2_SoundRelease(m_gameOverSound);
-        m_gameOverSound = -1;
-    }
+    m_txStraightBall = -1;
+    m_txCurveBall = -1;
 
-    if (0 <= m_txSpeedItem)
-    {
-        g2_TextureRelease(m_txSpeedItem);
-        m_txSpeedItem = -1;
-    }
+    m_txSpeedItem = -1;
+    m_txInvincibleItem = -1;
+    m_txGunItem = -1;
 
-    if (0 <= m_txInvincibleItem)
-    {
-        g2_TextureRelease(m_txInvincibleItem);
-        m_txInvincibleItem = -1;
-    }
+    m_scoreFont = -1;
 
-    if (0 <= m_itemPickupSound)
-    {
-        g2_SoundRelease(m_itemPickupSound);
-        m_itemPickupSound = -1;
-    }
-
-    if (0 <= m_txGunItem)
-    {
-        g2_TextureRelease(m_txGunItem);
-        m_txGunItem = -1;
-    }
-
-    if (0 <= m_gunShootSound)
-    {
-        g2_SoundRelease(m_gunShootSound);
-        m_gunShootSound = -1;
-    }
+    GameScene::Destroy();
 }
 
 int ScenePlay::Update()
@@ -236,7 +189,6 @@ int ScenePlay::Update()
     return 0;
 }
 
-
 int ScenePlay::Render()
 {
     if (0 > GameScene::Render())
@@ -256,6 +208,60 @@ int ScenePlay::Render()
         m_score
     );
 
+    const BuffManager& buffManager = m_player.GetBuffManager();
+
+    // 속도 증가 UI
+    if (buffManager.HasBuff(BuffType::Speed))
+    {
+        VEC2 itemPos{ 925.0f, 20.0f };
+        VEC2 itemScale{ 0.5f, 0.5f };
+
+        g2_Draw2D(m_txSpeedItem, nullptr, &itemPos, &itemScale);
+
+        g2_FontDrawText(
+            m_scoreFont,
+            { 925, 90 },
+            0xFFFFFFFF,
+            "%.1fs",
+            buffManager.GetRemainingTime(BuffType::Speed)
+        );
+    }
+
+    // 무적 UI
+    if (buffManager.HasBuff(BuffType::Invincible))
+    {
+        VEC2 itemPos{ 835.0f, 20.0f };
+        VEC2 itemScale{ 0.5f, 0.5f };
+
+        g2_Draw2D(m_txInvincibleItem, nullptr, &itemPos, &itemScale);
+
+        g2_FontDrawText(
+            m_scoreFont,
+            { 835, 90 },
+            0xFFFFD700,
+            "%.1fs",
+            buffManager.GetRemainingTime(BuffType::Invincible)
+        );
+    }
+
+    // 총 UI
+    if (m_player.GetGun().CanShoot())
+    {
+        VEC2 itemPos{ 745.0f, 20.0f };
+        VEC2 itemScale{ 0.5f, 0.5f };
+
+        g2_Draw2D(m_txGunItem, nullptr, &itemPos, &itemScale);
+
+        g2_FontDrawText(
+            m_scoreFont,
+            { 745, 90 },
+            0xFFFFFFFF,
+            "AMMO %d",
+            m_player.GetGun().GetAmmo()
+        );
+    }
+
+    // 일시정지 UI
     if (m_isPaused)
     {
         RECT panelSource{ 0, 0, 1, 1 };
@@ -288,48 +294,8 @@ int ScenePlay::Render()
         );
     }
 
-    const BuffManager& buffManager = m_player.GetBuffManager();
-
-    if (buffManager.HasBuff(BuffType::Invincible))
-    {
-        VEC2 itemPos{ 835.0f, 20.0f };
-        VEC2 itemScale{ 0.5f, 0.5f };
-
-        g2_Draw2D(
-            m_txInvincibleItem,
-            nullptr,
-            &itemPos,
-            &itemScale
-        );
-
-        g2_FontDrawText(
-            m_scoreFont,
-            { 835, 90 },
-            0xFFFFD700,
-            "%.1fs",
-            buffManager.GetRemainingTime(BuffType::Invincible)
-        );
-
-        if (m_player.GetGun().CanShoot())
-        {
-            VEC2 itemPos{ 745.0f, 20.0f };
-            VEC2 itemScale{ 0.5f, 0.5f };
-
-            g2_Draw2D(m_txGunItem, nullptr, &itemPos, &itemScale);
-
-            g2_FontDrawText(
-                m_scoreFont,
-                { 745, 90 },
-                0xFFFFFFFF,
-                "AMMO %d",
-                m_player.GetGun().GetAmmo()
-            );
-        }
-    }
-
     return 0;
 }
-
 
 int ScenePlay::SpawnBall()
 {
@@ -355,7 +321,6 @@ int ScenePlay::SpawnBall()
     return 0;
 }
 
-
 int ScenePlay::UpdateBalls()
 {
     for (auto& ball : m_balls)
@@ -373,16 +338,15 @@ int ScenePlay::UpdateBalls()
 
             g_pApp->SetFinalScore(m_score);
 
-            g2_SoundStop(m_bgm);
+            const SoundManager& soundManager = g_pApp->GetResourceManager().GetSoundManager();
 
-            g2_SoundReset(m_gameOverSound);
-            g2_SoundPlay(m_gameOverSound);
+            soundManager.Stop(SoundType::BGM);
+            soundManager.Play(SoundType::GameOver);
 
             return 0;
         }
     }
 
-    // 화면 밖으로 나간 공 제거
     m_balls.erase(
         std::remove_if(
             m_balls.begin(),
@@ -479,8 +443,9 @@ int ScenePlay::UpdateItems()
                         break;
                     }
 
-                    g2_SoundReset(m_itemPickupSound);
-                    g2_SoundPlay(m_itemPickupSound);
+                    const SoundManager& soundManager = g_pApp->GetResourceManager().GetSoundManager();
+
+                    soundManager.Play(SoundType::ItemPickup);
 
                     return true;
                 }
@@ -493,7 +458,6 @@ int ScenePlay::UpdateItems()
 
     return 0;
 }
-
 
 void ScenePlay::RenderItems()
 {
@@ -515,8 +479,9 @@ void ScenePlay::HandleShoot()
         return;
     }
 
-    g2_SoundReset(m_gunShootSound);
-    g2_SoundPlay(m_gunShootSound);
+    const SoundManager& soundManager = g_pApp->GetResourceManager().GetSoundManager();
+
+    soundManager.Play(SoundType::GunShoot);
 
     float mouseX = GetGameInput()->GetMouseX();
     float mouseY = GetGameInput()->GetMouseY();

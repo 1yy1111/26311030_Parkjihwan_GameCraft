@@ -1,4 +1,5 @@
 #pragma once
+#include <glc2d.h>
 
 enum GAME_PHASE : int
 {
@@ -17,10 +18,10 @@ public:
     virtual int Update();
     virtual int Render();
 
-    static void ReleaseResources();
-
 protected:
-    static int m_txBg;
-    static int m_font;
-    static int m_bgm;
+    int m_txBg{ -1 };
+    int m_font{ -1 };
+
+private:
+    VEC2 m_bgScale{ 1.0f, 1.0f };
 };

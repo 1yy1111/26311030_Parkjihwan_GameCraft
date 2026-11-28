@@ -1,33 +1,17 @@
 #include "GameScene.h"
-#include <glc2d.h>
-
-int GameScene::m_txBg{ -1 };
-int GameScene::m_font{ -1 };
-int GameScene::m_bgm { -1 };
-
-namespace
-{
-    VEC2 bgScale{ 1.0f, 1.0f };
-}
+#include "App.h"
 
 int GameScene::Init()
 {
-    if (0 > m_txBg)
-    {
-        m_txBg = g2_TextureLoad("resource/Texture/Background/bg_lane.png", 0);
-    }
+    const ResourceManager& resourceManager = g_pApp->GetResourceManager();
 
-    if (0 > m_font)
-    {
-        m_font = g2_FontCreate("NeoµÕ±Ù¸ð", 40);
-    }
+    const TextureManager& textureManager = resourceManager.GetTextureManager();
+    const FontManager& fontManager = resourceManager.GetFontManager();
 
-    if (0 > m_bgm)
-    {
-        m_bgm = g2_SoundLoad("resource/Sound/BGM/bgm_play.mp3");
-    }
+    m_txBg = textureManager.Get(TextureType::Background);
+    m_font = fontManager.Get(FontType::Normal);
 
-    if (0 > m_txBg || 0 > m_font || 0 > m_bgm)
+    if (0 > m_txBg || 0 > m_font)
     {
         return -1;
     }
@@ -40,7 +24,7 @@ int GameScene::Init()
         return -1;
     }
 
-    bgScale =
+    m_bgScale =
     {
         g2_GetScnW() / bgTexW,
         g2_GetScnH() / bgTexH
@@ -51,35 +35,20 @@ int GameScene::Init()
 
 void GameScene::Destroy()
 {
-	
+    m_txBg = -1;
+    m_font = -1;
+
+    m_bgScale = { 1.0f, 1.0f };
 }
 
 int GameScene::Update()
 {
-	return 0;
+    return 0;
 }
 
 int GameScene::Render()
 {
-    g2_Draw2D(m_txBg, nullptr, nullptr, &bgScale);
+    g2_Draw2D(m_txBg, nullptr, nullptr, &m_bgScale);
 
     return 0;
-}
-
-void GameScene::ReleaseResources()
-{
-    if (0 <= m_txBg)
-    {
-        g2_TextureRelease(m_txBg);
-        m_txBg = -1;
-    }
-
-    if (0 <= m_bgm)
-    {
-        g2_SoundStop(m_bgm);
-        g2_SoundRelease(m_bgm);
-        m_bgm = -1;
-    }
-
-    bgScale = { 1.0f, 1.0f };
 }

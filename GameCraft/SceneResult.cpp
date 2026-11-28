@@ -15,6 +15,7 @@ int SceneResult::Init()
 
 void SceneResult::Destroy()
 {
+    GameScene::Destroy();
 }
 
 int SceneResult::Update()

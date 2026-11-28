@@ -15,7 +15,10 @@ int SceneBegin::Init()
         return -1;
     }
 
-    m_txTitle = g2_TextureLoad("resource/Texture/UI/title_logo.png", 0);
+    const TextureManager& textureManager = g_pApp->GetResourceManager().GetTextureManager();
+    const SoundManager& soundManager = g_pApp->GetResourceManager().GetSoundManager();
+
+    m_txTitle = textureManager.Get(TextureType::TitleLogo);
 
     if (0 > m_txTitle)
     {
@@ -25,10 +28,9 @@ int SceneBegin::Init()
     m_blinkTimer = 0;
     m_isTextVisible = true;
 
-    if (!g2_SoundIsPlaying(m_bgm))
+    if (!soundManager.IsPlaying(SoundType::BGM))
     {
-        g2_SoundReset(m_bgm);
-        g2_SoundPlay(m_bgm, true);
+        soundManager.Play(SoundType::BGM, true);
     }
 
     return 0;
@@ -36,11 +38,9 @@ int SceneBegin::Init()
 
 void SceneBegin::Destroy()
 {
-    if (0 <= m_txTitle)
-    {
-        g2_TextureRelease(m_txTitle);
-        m_txTitle = -1;
-    }
+    m_txTitle = -1;
+
+    GameScene::Destroy();
 }
 
 int SceneBegin::Update()

@@ -14,8 +14,10 @@ namespace
 
 int Player::Init()
 {
-    m_txPlayer = g2_TextureLoad("resource/Texture/Player/pin.png", 0);
-    m_txPlayerGun = g2_TextureLoad("resource/Texture/Player/pin_gun.png", 0);
+    const TextureManager& textureManager = g_pApp->GetResourceManager().GetTextureManager();
+
+    m_txPlayer = textureManager.Get(TextureType::Player);
+    m_txPlayerGun = textureManager.Get(TextureType::PlayerGun);
 
     if (0 > m_txPlayer || 0 > m_txPlayerGun)
     {
@@ -40,17 +42,8 @@ void Player::Destroy()
     m_buffManager.Clear();
     m_gun.Reset();
 
-    if (0 <= m_txPlayer)
-    {
-        g2_TextureRelease(m_txPlayer);
-        m_txPlayer = -1;
-    }
-
-    if (0 <= m_txPlayerGun)
-    {
-        g2_TextureRelease(m_txPlayerGun);
-        m_txPlayerGun = -1;
-    }
+    m_txPlayer = -1;
+    m_txPlayerGun = -1;
 }
 
 int Player::Update()
