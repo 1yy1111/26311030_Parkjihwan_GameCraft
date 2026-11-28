@@ -1,9 +1,11 @@
 #include "Player.h"
 #include "App.h"
 #include "GameInput.h"
+#include "InvincibleBuff.h"
 #include <glc2d.h>
 #include <algorithm>
 #include <cmath>
+#include <memory>
 
 namespace
 {
@@ -15,23 +17,24 @@ int Player::Init()
 {
     const TextureManager& textureManager = g_pApp->GetResourceManager().GetTextureManager();
 
-    m_txPlayer = textureManager.Get(TextureType::Player);
     m_txPlayerGun = textureManager.Get(TextureType::PlayerGun);
 
-    if (0 > m_txPlayer || 0 > m_txPlayerGun)
+    if (0 > m_txPlayerGun)
     {
         return -1;
     }
 
     m_scale = 0.7f;
 
-    float playerWidth{ g2_TextureWidth(m_txPlayer) * m_scale };
+    float playerWidth{ g2_TextureWidth(m_txPlayerGun) * m_scale };
 
     m_posX = (g2_GetScnW() - playerWidth) / 2.0f;
     m_posY = PLAYER_Y;
 
     m_buffManager.Clear();
     m_gun.Reset();
+
+    m_hasInvincibleItem = false;
 
     return 0;
 }
@@ -41,7 +44,8 @@ void Player::Destroy()
     m_buffManager.Clear();
     m_gun.Reset();
 
-    m_txPlayer = -1;
+    m_hasInvincibleItem = false;
+
     m_txPlayerGun = -1;
 }
 
@@ -53,28 +57,40 @@ int Player::Update()
 
     float speedMultiplier = m_buffManager.GetSpeedMultiplier();
 
-    if (GetGameInput()->IsMoveLeft())
+    bool isMoveLeft = GetGameInput()->IsMoveLeft();
+    bool isMoveRight = GetGameInput()->IsMoveRight();
+
+    // 이동하면 무적 효과 해제
+    if (isMoveLeft || isMoveRight)
     {
         m_buffManager.RemoveBuff(BuffType::Invincible);
+    }
 
+    if (isMoveLeft)
+    {
         Move(-1.0f, deltaTime * speedMultiplier);
     }
 
-    if (GetGameInput()->IsMoveRight())
+    if (isMoveRight)
     {
-        m_buffManager.RemoveBuff(BuffType::Invincible);
-
         Move(1.0f, deltaTime * speedMultiplier);
     }
 
-    // 플레이어 중심을 기준으로 좌우 이동 범위 제한
-    float playerWidth{ g2_TextureWidth(m_txPlayer) * m_scale };
+    // 플레이어 이동 범위 제한
+    float playerWidth{ g2_TextureWidth(m_txPlayerGun) * m_scale };
     float halfWidth{ playerWidth / 2.0f };
 
     float minX{ PLAYER_LANE_MARGIN - halfWidth };
     float maxX{ g2_GetScnW() - PLAYER_LANE_MARGIN - halfWidth };
 
     m_posX = std::clamp(m_posX, minX, maxX);
+
+    // 정지 상태에서 무적 아이템 사용
+    if (!isMoveLeft && !isMoveRight &&
+        GetGameInput()->IsInteractPressed())
+    {
+        UseInvincibleItem();
+    }
 
     return 0;
 }
@@ -86,6 +102,7 @@ int Player::Render()
 
     DWORD color{ 0xFFFFFFFF };
 
+    // 무적 상태 황금빛 효과
     if (m_buffManager.HasBuff(BuffType::Invincible))
     {
         float remainingTime = m_buffManager.GetRemainingTime(BuffType::Invincible);
@@ -98,9 +115,7 @@ int Player::Render()
         color = 0xFFFF0000 | (green << 8) | blue;
     }
 
-    int texture{ m_gun.CanShoot() ? m_txPlayerGun : m_txPlayer };
-
-    g2_Draw2D(texture, nullptr, &position, &scale,
+    g2_Draw2D(m_txPlayerGun, nullptr, &position, &scale,
         nullptr, 0.0f, color);
 
     return 0;
@@ -124,4 +139,40 @@ Gun& Player::GetGun()
 const Gun& Player::GetGun() const
 {
     return m_gun;
+}
+
+void Player::ObtainInvincibleItem()
+{
+    m_hasInvincibleItem = true;
+}
+
+bool Player::UseInvincibleItem()
+{
+    if (!m_hasInvincibleItem)
+    {
+        return false;
+    }
+
+    if (m_buffManager.HasBuff(BuffType::Invincible))
+    {
+        return false;
+    }
+
+    m_buffManager.AddBuff(std::make_unique<InvincibleBuff>());
+
+    m_hasInvincibleItem = false;
+
+    return true;
+}
+
+bool Player::HasInvincibleItem() const
+{
+    return m_hasInvincibleItem;
+}
+
+float Player::GetCenterX() const
+{
+    float playerWidth{ g2_TextureWidth(m_txPlayerGun) * m_scale };
+
+    return m_posX + playerWidth / 2.0f;
 }

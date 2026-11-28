@@ -135,6 +135,7 @@
     <ClCompile Include="CollisionManager.cpp" />
     <ClCompile Include="CurveBall.cpp" />
     <ClCompile Include="FontManager.cpp" />
+    <ClCompile Include="GameHUD.cpp" />
     <ClCompile Include="GameInput.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameScene.cpp" />
@@ -148,6 +149,7 @@
     <ClCompile Include="SceneBegin.cpp" />
     <ClCompile Include="ScenePlay.cpp" />
     <ClCompile Include="SceneResult.cpp" />
+    <ClCompile Include="ShootEffect.cpp" />
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="SpawnManager.cpp" />
     <ClCompile Include="SpeedBuff.cpp" />
@@ -170,6 +172,7 @@
     <ClInclude Include="CollisionManager.h" />
     <ClInclude Include="CurveBall.h" />
     <ClInclude Include="FontManager.h" />
+    <ClInclude Include="GameHUD.h" />
     <ClInclude Include="GameInput.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameScene.h" />
@@ -184,6 +187,7 @@
     <ClInclude Include="SceneBegin.h" />
     <ClInclude Include="ScenePlay.h" />
     <ClInclude Include="SceneResult.h" />
+    <ClInclude Include="ShootEffect.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="SpawnManager.h" />
     <ClInclude Include="SpeedBuff.h" />

@@ -1,13 +1,11 @@
 #include "Gun.h"
 
-namespace
-{
-    constexpr int MAX_AMMO{ 1 };
-}
-
 void Gun::Reload()
 {
-    m_ammo = MAX_AMMO;
+    if (m_ammo < MAX_AMMO)
+    {
+        ++m_ammo;
+    }
 }
 
 void Gun::Reset()
@@ -35,4 +33,9 @@ bool Gun::CanShoot() const
 int Gun::GetAmmo() const
 {
     return m_ammo;
+}
+
+int Gun::GetMaxAmmo() const
+{
+    return MAX_AMMO;
 }

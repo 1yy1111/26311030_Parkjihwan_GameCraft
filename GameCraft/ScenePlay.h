@@ -4,6 +4,8 @@
 #include "SpawnManager.h"
 #include "BowlingBall.h"
 #include "Item.h"
+#include "ShootEffect.h"
+#include "GameHUD.h"
 #include <vector>
 #include <memory>
 
@@ -29,20 +31,21 @@ private:
 private:
     Player m_player{};
     SpawnManager m_spawnManager{};
+    ShootEffect m_shootEffect{};
+    GameHUD m_gameHUD{};
 
     std::vector<std::unique_ptr<BowlingBall>> m_balls{};
     std::vector<std::unique_ptr<Item>> m_items{};
 
-    int m_txSpeedItem       { -1 };
-    int m_txInvincibleItem  { -1 };
-    int m_txGunItem         { -1 };
+    int m_txSpeedItem{ -1 };
+    int m_txInvincibleItem{ -1 };
+    int m_txAmmoItem{ -1 };
 
-    bool m_isCollision      {};
-    float m_collisionTimer  {};
+    bool m_isCollision{};
+    float m_collisionTimer{};
 
-    float m_survivalTime    {};
-    int m_score             {};
-    int m_scoreFont         { -1 };
+    float m_survivalTime{};
+    int m_score{};
 
-    bool m_isPaused         {};
+    bool m_isPaused{};
 };

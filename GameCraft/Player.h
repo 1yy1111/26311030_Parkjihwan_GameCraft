@@ -17,10 +17,17 @@ public:
     Gun& GetGun();
     const Gun& GetGun() const;
 
+    void ObtainInvincibleItem();
+    bool UseInvincibleItem();
+    bool HasInvincibleItem() const;
+
+    float GetCenterX() const;
+
 private:
-    int m_txPlayer{ -1 };
     int m_txPlayerGun{ -1 };
 
     BuffManager m_buffManager{};
     Gun m_gun{};
+
+    bool m_hasInvincibleItem{};
 };

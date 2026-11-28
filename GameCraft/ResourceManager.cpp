@@ -82,7 +82,7 @@ int ResourceManager::LoadTextures()
     // ¾ÆÀÌÅÛ
     if (0 > m_textureManager.Load(TextureType::SpeedItem,       "resource/Texture/Item/item_speed.png") ||
         0 > m_textureManager.Load(TextureType::InvincibleItem,  "resource/Texture/Item/item_invincible.png") ||
-        0 > m_textureManager.Load(TextureType::GunItem,         "resource/Texture/Item/item_gun.png"))
+        0 > m_textureManager.Load(TextureType::AmmoItem,         "resource/Texture/Item/item_ammo.png"))
     {
         return -1;
     }

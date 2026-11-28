@@ -22,7 +22,7 @@ enum class TextureType
 
     SpeedItem,
     InvincibleItem,
-    GunItem
+    AmmoItem
 };
 
 enum class SoundType

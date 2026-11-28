@@ -5,7 +5,7 @@ enum class ItemType
 {
     Speed,
     Invincible,
-    Gun
+    Ammo
 };
 
 class Item : public GameObject
@@ -28,6 +28,5 @@ private:
     ItemType m_type{ ItemType::Speed };
 
     float m_speed{ 180.0f };
-
     float m_targetX{};
 };

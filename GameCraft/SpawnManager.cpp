@@ -31,7 +31,7 @@ namespace
     // 아이템 등장 가중치
     constexpr int SPEED_ITEM_WEIGHT{ 40 };
     constexpr int INVINCIBLE_ITEM_WEIGHT{ 30 };
-    constexpr int GUN_ITEM_WEIGHT{ 30 };
+    constexpr int AMMO_ITEM_WEIGHT{ 30 };
 }
 
 void SpawnManager::Init()
@@ -232,7 +232,7 @@ std::unique_ptr<Item> SpawnManager::CreateItem()
     {
         SPEED_ITEM_WEIGHT,
         INVINCIBLE_ITEM_WEIGHT,
-        GUN_ITEM_WEIGHT
+        AMMO_ITEM_WEIGHT
     };
 
     switch (randomType(randomEngine))
@@ -246,7 +246,7 @@ std::unique_ptr<Item> SpawnManager::CreateItem()
         break;
 
     case 2:
-        item->SetType(ItemType::Gun);
+        item->SetType(ItemType::Ammo);
         break;
     }
 

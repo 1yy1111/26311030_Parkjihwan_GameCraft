@@ -3,11 +3,15 @@
 #include "App.h"
 #include "GameInput.h"
 #include "SpeedBuff.h"
-#include "InvincibleBuff.h"
 
 #include <algorithm>
 #include <glc2d.h>
-#include <iterator>
+#include <utility>
+
+namespace
+{
+    constexpr float SHOOT_OFFSET_Y{ 85.0f };
+}
 
 int ScenePlay::Init()
 {
@@ -21,6 +25,8 @@ int ScenePlay::Init()
 
     m_balls.clear();
     m_items.clear();
+
+    m_shootEffect.Reset();
 
     // Scene 및 플레이어 초기화
     if (0 > GameScene::Init())
@@ -39,18 +45,20 @@ int ScenePlay::Init()
     const SoundManager& soundManager = resourceManager.GetSoundManager();
     const FontManager& fontManager = resourceManager.GetFontManager();
 
-    // 텍스처 가져오기
+    // 필드 아이템 텍스처 가져오기
     m_txSpeedItem = textureManager.Get(TextureType::SpeedItem);
     m_txInvincibleItem = textureManager.Get(TextureType::InvincibleItem);
-    m_txGunItem = textureManager.Get(TextureType::GunItem);
-
-    // 폰트 가져오기
-    m_scoreFont = fontManager.Get(FontType::Score);
+    m_txAmmoItem = textureManager.Get(TextureType::AmmoItem);
 
     if (0 > m_txSpeedItem ||
         0 > m_txInvincibleItem ||
-        0 > m_txGunItem ||
-        0 > m_scoreFont)
+        0 > m_txAmmoItem)
+    {
+        return -1;
+    }
+
+    // HUD 초기화
+    if (0 > m_gameHUD.Init(textureManager, fontManager))
     {
         return -1;
     }
@@ -79,12 +87,12 @@ void ScenePlay::Destroy()
     m_items.clear();
 
     m_player.Destroy();
+    m_shootEffect.Reset();
+    m_gameHUD.Destroy();
 
     m_txSpeedItem = -1;
     m_txInvincibleItem = -1;
-    m_txGunItem = -1;
-
-    m_scoreFont = -1;
+    m_txAmmoItem = -1;
 
     GameScene::Destroy();
 }
@@ -102,10 +110,9 @@ int ScenePlay::Update()
         return 0;
     }
 
-    float deltaTime
-    {
-        g_pApp->GetDeltaTime() / 1000.0f
-    };
+    float deltaTime{ g_pApp->GetDeltaTime() / 1000.0f };
+
+    m_shootEffect.Update(deltaTime);
 
     // 충돌 후 결과 화면 전환
     if (m_isCollision)
@@ -182,68 +189,13 @@ int ScenePlay::Render()
 
     RenderBalls();
     RenderItems();
+
+    m_shootEffect.Render(m_txBg);
+
     m_player.Render();
 
-    g2_FontDrawText(
-        m_scoreFont,
-        { 25, 20 },
-        0xFFFFE7B0,
-        "SCORE %03d",
-        m_score
-    );
-
-    const BuffManager& buffManager = m_player.GetBuffManager();
-
-    // 속도 증가 UI
-    if (buffManager.HasBuff(BuffType::Speed))
-    {
-        VEC2 itemPos{ 925.0f, 20.0f };
-        VEC2 itemScale{ 0.5f, 0.5f };
-
-        g2_Draw2D(m_txSpeedItem, nullptr, &itemPos, &itemScale);
-
-        g2_FontDrawText(
-            m_scoreFont,
-            { 925, 90 },
-            0xFFFFFFFF,
-            "%.1fs",
-            buffManager.GetRemainingTime(BuffType::Speed)
-        );
-    }
-
-    // 무적 UI
-    if (buffManager.HasBuff(BuffType::Invincible))
-    {
-        VEC2 itemPos{ 835.0f, 20.0f };
-        VEC2 itemScale{ 0.5f, 0.5f };
-
-        g2_Draw2D(m_txInvincibleItem, nullptr, &itemPos, &itemScale);
-
-        g2_FontDrawText(
-            m_scoreFont,
-            { 835, 90 },
-            0xFFFFD700,
-            "%.1fs",
-            buffManager.GetRemainingTime(BuffType::Invincible)
-        );
-    }
-
-    // 총 UI
-    if (m_player.GetGun().CanShoot())
-    {
-        VEC2 itemPos{ 745.0f, 20.0f };
-        VEC2 itemScale{ 0.5f, 0.5f };
-
-        g2_Draw2D(m_txGunItem, nullptr, &itemPos, &itemScale);
-
-        g2_FontDrawText(
-            m_scoreFont,
-            { 745, 90 },
-            0xFFFFFFFF,
-            "AMMO %d",
-            m_player.GetGun().GetAmmo()
-        );
-    }
+    // 점수 및 아이템 UI
+    m_gameHUD.Render(m_score, m_player);
 
     // 일시정지 UI
     if (m_isPaused)
@@ -252,30 +204,14 @@ int ScenePlay::Render()
         VEC2 panelPos{ 262.0f, 190.0f };
         VEC2 panelScale{ 500.0f, 220.0f };
 
-        g2_Draw2D(
-            m_txBg,
-            &panelSource,
-            &panelPos,
-            &panelScale,
-            nullptr,
-            0.0f,
-            0xD9101827,
-            true
-        );
+        g2_Draw2D(m_txBg, &panelSource, &panelPos, &panelScale,
+            nullptr, 0.0f, 0xD9101827, true);
 
-        g2_FontDrawText(
-            m_font,
-            { 425, 240 },
-            0xFFFFE7B0,
-            "PAUSED"
-        );
+        g2_FontDrawText(m_font, { 425, 240 }, 0xFFFFE7B0,
+            "PAUSED");
 
-        g2_FontDrawText(
-            m_font,
-            { 310, 330 },
-            0xFFFFFFFF,
-            "PRESS ESC TO RESUME"
-        );
+        g2_FontDrawText(m_font, { 310, 330 }, 0xFFFFFFFF,
+            "PRESS ESC TO RESUME");
     }
 
     return 0;
@@ -372,8 +308,8 @@ int ScenePlay::SpawnItem()
         item->SetTexture(m_txInvincibleItem);
         break;
 
-    case ItemType::Gun:
-        item->SetTexture(m_txGunItem);
+    case ItemType::Ammo:
+        item->SetTexture(m_txAmmoItem);
         break;
 
     default:
@@ -415,10 +351,10 @@ int ScenePlay::UpdateItems()
                         break;
 
                     case ItemType::Invincible:
-                        m_player.GetBuffManager().AddBuff(std::make_unique<InvincibleBuff>());
+                        m_player.ObtainInvincibleItem();
                         break;
 
-                    case ItemType::Gun:
+                    case ItemType::Ammo:
                         m_player.GetGun().Reload();
                         break;
 
@@ -462,22 +398,28 @@ void ScenePlay::HandleShoot()
         return;
     }
 
+    // 사격 이펙트 시작
+    m_shootEffect.Play(m_player.GetCenterX(), m_player.GetPosY() + SHOOT_OFFSET_Y);
+
     const SoundManager& soundManager = g_pApp->GetResourceManager().GetSoundManager();
 
     soundManager.Play(SoundType::GunShoot);
 
-    float mouseX = GetGameInput()->GetMouseX();
-    float mouseY = GetGameInput()->GetMouseY();
+    bool isHit{};
 
-    for (auto iter = m_balls.rbegin(); iter != m_balls.rend(); ++iter)
+    // 관통 사격
+    for (auto& ball : m_balls)
     {
-        if (CollisionManager::CheckMouseBall(mouseX, mouseY, **iter))
+        if (CollisionManager::CheckShotBall(m_player, *ball))
         {
-            (*iter)->StartDestroy();
+            ball->StartDestroy();
 
-            soundManager.Play(SoundType::BallDestroy);
-
-            break;
+            isHit = true;
         }
+    }
+
+    if (isHit)
+    {
+        soundManager.Play(SoundType::BallDestroy);
     }
 }
