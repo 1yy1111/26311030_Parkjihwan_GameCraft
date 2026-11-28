@@ -3,6 +3,7 @@
 #include "StraightBall.h"
 #include "CurveBall.h"
 #include "ZigzagBall.h"
+#include "BounceBall.h"
 #include "Item.h"
 #include "TextureManager.h"
 #include <random>
@@ -86,9 +87,15 @@ void SpawnManager::UpdateSpawnInterval()
 
 std::unique_ptr<BowlingBall> SpawnManager::CreateBall(float survivalTime, const TextureManager& textureManager)
 {
-    int type{};
+    int type{3};
 
-    if (45.0f <= survivalTime)
+    if (60.0f <= survivalTime)
+    {
+        std::discrete_distribution<int> randomType{ 10, 8, 6, 20 };
+
+        type = randomType(randomEngine);
+    }
+    else if (45.0f <= survivalTime)
     {
         std::discrete_distribution<int> randomType{ 10, 8, 6 };
 
@@ -129,6 +136,15 @@ std::unique_ptr<BowlingBall> SpawnManager::CreateBall(float survivalTime, const 
         ball->SetTextures(
             textureManager.Get(TextureType::ZigzagBallRoll),
             textureManager.Get(TextureType::ZigzagBallDestroy)
+        );
+        break;
+
+    case 3:
+        ball = std::make_unique<BounceBall>();
+
+        ball->SetTextures(
+            textureManager.Get(TextureType::BounceBallRoll),
+            textureManager.Get(TextureType::BounceBallDestroy)
         );
         break;
     }

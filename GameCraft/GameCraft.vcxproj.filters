@@ -99,6 +99,9 @@
     <ClCompile Include="ZigzagBall.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="BounceBall.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -187,6 +190,9 @@
       <Filter>헤더 파일</Filter>
     </ClInclude>
     <ClInclude Include="ZigzagBall.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="BounceBall.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>

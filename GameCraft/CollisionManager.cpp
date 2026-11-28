@@ -10,10 +10,10 @@ namespace
     constexpr float COLLISION_MAX_Y{ 590.0f };
 
     constexpr float PLAYER_WIDTH{ 256.0f };
+    constexpr float PLAYER_HIT_RADIUS{ 18.0f };
+    constexpr float PLAYER_HIT_HEIGHT{ 90.0f };
 
     constexpr float BALL_FRAME_WIDTH{ 256.0f };
-
-    constexpr float PLAYER_HIT_RADIUS{ 18.0f };
     constexpr float BALL_HIT_RATIO{ 0.4f };
 }
 
@@ -24,15 +24,22 @@ bool CollisionManager::CheckPlayerBall(const Player& player, const BowlingBall& 
         return false;
     }
 
+    // 레인 위의 위치를 기준으로 충돌 범위 검사
     float ballY = ball.GetPosY();
 
-    // 공이 플레이어의 충돌 범위에 있는지 확인
     if (ballY < COLLISION_MIN_Y ||
         COLLISION_MAX_Y < ballY)
     {
         return false;
     }
 
+    // 공이 핀보다 높게 뛰어오르면 충돌하지 않음
+    if (PLAYER_HIT_HEIGHT <= ball.GetBounceHeight())
+    {
+        return false;
+    }
+
+    // 플레이어 중심 좌표
     float playerCenterX
     {
         player.GetPosX() +
@@ -41,6 +48,7 @@ bool CollisionManager::CheckPlayerBall(const Player& player, const BowlingBall& 
 
     float ballCenterX = ball.GetPosX();
 
+    // 공 크기에 따른 충돌 반지름
     float ballRadius
     {
         BALL_FRAME_WIDTH * ball.GetScale() * BALL_HIT_RATIO
@@ -88,8 +96,9 @@ bool CollisionManager::CheckMouseBall(float mouseX, float mouseY, const BowlingB
         return false;
     }
 
+    // 화면에 출력되는 공의 중심 좌표 기준
     float dx{ mouseX - ball.GetPosX() };
-    float dy{ mouseY - ball.GetPosY() };
+    float dy{ mouseY - ball.GetRenderY() };
 
     float radius
     {

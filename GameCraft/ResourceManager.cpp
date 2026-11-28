@@ -72,7 +72,9 @@ int ResourceManager::LoadTextures()
         0 > m_textureManager.Load(TextureType::CurveBallRoll,       "resource/Texture/Ball/ball_green_roll.png") ||
         0 > m_textureManager.Load(TextureType::CurveBallDestroy,    "resource/Texture/Ball/ball_green_destroy.png") ||
         0 > m_textureManager.Load(TextureType::ZigzagBallRoll,      "resource/Texture/Ball/ball_blue_roll.png") ||
-        0 > m_textureManager.Load(TextureType::ZigzagBallDestroy,   "resource/Texture/Ball/ball_blue_destroy.png"))
+        0 > m_textureManager.Load(TextureType::ZigzagBallDestroy,   "resource/Texture/Ball/ball_blue_destroy.png") ||
+        0 > m_textureManager.Load(TextureType::BounceBallRoll,     "resource/Texture/Ball/ball_yellow_roll.png") ||
+        0 > m_textureManager.Load(TextureType::BounceBallDestroy,  "resource/Texture/Ball/ball_yellow_destroy.png"))
     {
         return -1;
     }

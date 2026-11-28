@@ -50,6 +50,7 @@ void BowlingBall::Reset()
     m_posY = BALL_START_Y;
 
     m_scale = BALL_MIN_SCALE * m_sizeMultiplier;
+    m_bounceHeight = 0.0f;
 }
 
 int BowlingBall::Update()
@@ -108,7 +109,7 @@ void BowlingBall::UpdateRolling(long long deltaTime)
         + (BALL_MAX_SCALE - BALL_MIN_SCALE) * progress)
         * m_sizeMultiplier;
 
-    // 공 종류별 좌우 이동
+    // 공 종류별 이동 패턴
     UpdateMovement(progress);
 }
 
@@ -150,7 +151,7 @@ int BowlingBall::Render()
     VEC2 position
     {
         m_posX - width / 2.0f,
-        m_posY - height / 2.0f
+        GetRenderY() - height / 2.0f
     };
 
     VEC2 scale{ m_scale, m_scale };
@@ -198,4 +199,14 @@ bool BowlingBall::IsDestroyed() const
 bool BowlingBall::IsOutOfScreen() const
 {
     return BALL_END_Y <= m_posY;
+}
+
+float BowlingBall::GetRenderY() const
+{
+    return m_posY - m_bounceHeight;
+}
+
+float BowlingBall::GetBounceHeight() const
+{
+    return m_bounceHeight;
 }

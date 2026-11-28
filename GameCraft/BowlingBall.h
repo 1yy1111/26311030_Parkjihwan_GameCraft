@@ -24,12 +24,16 @@ public:
     bool IsDestroyed() const;
     bool IsOutOfScreen() const;
 
+    float GetRenderY() const;
+    float GetBounceHeight() const;
+
 protected:
     virtual void UpdateMovement(float progress) = 0;
     virtual void Reset();
 
     float m_speed{ 240.0f };
     float m_sizeMultiplier{ 1.0f };
+    float m_bounceHeight{};
 
 private:
     void UpdateRolling(long long deltaTime);

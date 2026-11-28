@@ -126,6 +126,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="App.cpp" />
+    <ClCompile Include="BounceBall.cpp" />
     <ClCompile Include="BowlingBall.cpp" />
     <ClCompile Include="Buff.cpp" />
     <ClCompile Include="BuffManager.cpp" />
@@ -160,6 +161,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
+    <ClInclude Include="BounceBall.h" />
     <ClInclude Include="BowlingBall.h" />
     <ClInclude Include="Buff.h" />
     <ClInclude Include="BuffManager.h" />

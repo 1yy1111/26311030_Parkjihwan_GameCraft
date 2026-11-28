@@ -17,6 +17,9 @@ enum class TextureType
     ZigzagBallRoll,
     ZigzagBallDestroy,
 
+    BounceBallRoll,
+    BounceBallDestroy,
+
     SpeedItem,
     InvincibleItem,
     GunItem
