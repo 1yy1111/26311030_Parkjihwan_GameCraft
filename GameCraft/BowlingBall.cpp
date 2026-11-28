@@ -48,7 +48,8 @@ void BowlingBall::Reset()
 {
     m_posX = g2_GetScnW() / 2.0f;
     m_posY = BALL_START_Y;
-    m_scale = BALL_MIN_SCALE;
+
+    m_scale = BALL_MIN_SCALE * m_sizeMultiplier;
 }
 
 int BowlingBall::Update()
@@ -102,12 +103,13 @@ void BowlingBall::UpdateRolling(long long deltaTime)
 
     progress = std::clamp(progress, 0.0f, 1.0f);
 
+    // 원근감에 따른 크기 변화
+    m_scale = (BALL_MIN_SCALE
+        + (BALL_MAX_SCALE - BALL_MIN_SCALE) * progress)
+        * m_sizeMultiplier;
+
     // 공 종류별 좌우 이동
     UpdateMovement(progress);
-
-    // 원근감에 따른 크기 변화
-    m_scale = BALL_MIN_SCALE
-        + (BALL_MAX_SCALE - BALL_MIN_SCALE) * progress;
 }
 
 void BowlingBall::UpdateDestroying(long long deltaTime)

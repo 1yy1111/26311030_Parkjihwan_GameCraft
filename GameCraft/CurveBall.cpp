@@ -18,6 +18,9 @@ namespace
 
 int CurveBall::Init()
 {
+    m_speed = 264.0f;
+    m_sizeMultiplier = 0.9f;
+
     if (0 > BowlingBall::Init())
     {
         return -1;

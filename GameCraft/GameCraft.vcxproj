@@ -151,6 +151,7 @@
     <ClCompile Include="SpeedBuff.cpp" />
     <ClCompile Include="StraightBall.cpp" />
     <ClCompile Include="TextureManager.cpp" />
+    <ClCompile Include="ZigzagBall.cpp" />
     <ClCompile Include="_main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -185,6 +186,7 @@
     <ClInclude Include="SpeedBuff.h" />
     <ClInclude Include="StraightBall.h" />
     <ClInclude Include="TextureManager.h" />
+    <ClInclude Include="ZigzagBall.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

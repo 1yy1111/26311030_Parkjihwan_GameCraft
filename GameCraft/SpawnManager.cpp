@@ -2,13 +2,24 @@
 #include "BowlingBall.h"
 #include "StraightBall.h"
 #include "CurveBall.h"
-#include "TextureManager.h"
+#include "ZigzagBall.h"
 #include "Item.h"
+#include "TextureManager.h"
 #include <random>
+#include <cmath>
 
 namespace
 {
     std::mt19937 randomEngine{ std::random_device{}() };
+
+    // 아이템 생성 설정
+    constexpr float ITEM_SPAWN_CHANCE{ 0.2f };
+    constexpr float ITEM_PITY_TIME{ 10.0f };
+
+    // 아이템 등장 가중치
+    constexpr int SPEED_ITEM_WEIGHT{ 40 };
+    constexpr int INVINCIBLE_ITEM_WEIGHT{ 30 };
+    constexpr int GUN_ITEM_WEIGHT{ 30 };
 }
 
 void SpawnManager::Init()
@@ -17,7 +28,7 @@ void SpawnManager::Init()
     m_survivalTime = 0.0f;
 
     m_itemSpawnTimer = 0.0f;
-    m_itemSpawnInterval = 12.0f;
+    m_canSpawnItem = false;
 
     UpdateSpawnInterval();
 }
@@ -27,7 +38,7 @@ void SpawnManager::Update(float deltaTime, float survivalTime)
     m_spawnTimer += deltaTime;
     m_survivalTime = survivalTime;
 
-    m_itemSpawnTimer += deltaTime;
+    UpdateItemSpawn(deltaTime);
 }
 
 bool SpawnManager::CanSpawn() const
@@ -68,23 +79,24 @@ void SpawnManager::UpdateSpawnInterval()
         maxInterval = 0.95f;
     }
 
-    std::uniform_real_distribution<float> randomInterval
-    {
-        minInterval, maxInterval
-    };
+    std::uniform_real_distribution<float> randomInterval{ minInterval, maxInterval };
 
     m_spawnInterval = randomInterval(randomEngine);
-
 }
 
 std::unique_ptr<BowlingBall> SpawnManager::CreateBall(float survivalTime, const TextureManager& textureManager)
 {
     int type{};
 
-    // 30초 이후부터 커브 공 등장
-    if (30.0f <= survivalTime)
+    if (45.0f <= survivalTime)
     {
-        std::uniform_int_distribution<int> randomType{ 0, 1 };
+        std::discrete_distribution<int> randomType{ 10, 8, 6 };
+
+        type = randomType(randomEngine);
+    }
+    else if (30.0f <= survivalTime)
+    {
+        std::discrete_distribution<int> randomType{ 10, 8 };
 
         type = randomType(randomEngine);
     }
@@ -110,21 +122,65 @@ std::unique_ptr<BowlingBall> SpawnManager::CreateBall(float survivalTime, const 
             textureManager.Get(TextureType::CurveBallDestroy)
         );
         break;
+
+    case 2:
+        ball = std::make_unique<ZigzagBall>();
+
+        ball->SetTextures(
+            textureManager.Get(TextureType::ZigzagBallRoll),
+            textureManager.Get(TextureType::ZigzagBallDestroy)
+        );
+        break;
     }
 
     return ball;
 }
 
+void SpawnManager::UpdateItemSpawn(float deltaTime)
+{
+    if (m_canSpawnItem || 0.0f >= deltaTime)
+    {
+        return;
+    }
+
+    m_itemSpawnTimer += deltaTime;
+
+    // 천장 도달 시 확정 생성
+    if (ITEM_PITY_TIME <= m_itemSpawnTimer)
+    {
+        m_canSpawnItem = true;
+        return;
+    }
+
+    // 프레임 시간에 따른 생성 확률
+    float spawnChance = 1.0f - std::pow(1.0f - ITEM_SPAWN_CHANCE, deltaTime);
+
+    std::bernoulli_distribution randomSpawn{ spawnChance };
+
+    m_canSpawnItem = randomSpawn(randomEngine);
+}
+
 bool SpawnManager::CanSpawnItem() const
 {
-    return m_itemSpawnInterval <= m_itemSpawnTimer;
+    return m_canSpawnItem;
+}
+
+void SpawnManager::ResetItemSpawnTimer()
+{
+    m_itemSpawnTimer = 0.0f;
+    m_canSpawnItem = false;
 }
 
 std::unique_ptr<Item> SpawnManager::CreateItem()
 {
     std::unique_ptr<Item> item = std::make_unique<Item>();
 
-    std::uniform_int_distribution<int> randomType{ 0, 2 };
+    std::discrete_distribution<int> randomType
+    {
+        SPEED_ITEM_WEIGHT,
+        INVINCIBLE_ITEM_WEIGHT,
+        GUN_ITEM_WEIGHT
+    };
 
     switch (randomType(randomEngine))
     {
@@ -142,9 +198,4 @@ std::unique_ptr<Item> SpawnManager::CreateItem()
     }
 
     return item;
-}
-
-void SpawnManager::ResetItemSpawnTimer()
-{
-    m_itemSpawnTimer = 0.0f;
 }

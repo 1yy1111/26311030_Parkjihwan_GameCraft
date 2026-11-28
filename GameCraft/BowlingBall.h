@@ -29,16 +29,17 @@ protected:
     virtual void Reset();
 
     float m_speed{ 240.0f };
+    float m_sizeMultiplier{ 1.0f };
 
 private:
     void UpdateRolling(long long deltaTime);
     void UpdateDestroying(long long deltaTime);
 
 private:
-    int m_txBall    { -1 };
-    int m_txDestroy { -1 };
+    int m_txBall{ -1 };
+    int m_txDestroy{ -1 };
 
-    int m_frameIndex    {};
+    int m_frameIndex{};
     long long m_animTimer{};
 
     BallState m_state{ BallState::Rolling };

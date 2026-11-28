@@ -96,6 +96,9 @@
     <ClCompile Include="FontManager.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
+    <ClCompile Include="ZigzagBall.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -181,6 +184,9 @@
       <Filter>헤더 파일</Filter>
     </ClInclude>
     <ClInclude Include="FontManager.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="ZigzagBall.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>
