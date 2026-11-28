@@ -1,287 +1,287 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Class Name="ZigzagBall" Collapsed="true">
-    <Position X="15.25" Y="5.25" Width="1.5" />
+    <Position X="30" Y="6.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAEAAAAAAAAABAAAAAAAAAAEAAIAAAAAAAACAAAAAAA=</HashCode>
       <FileName>ZigzagBall.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="App" Collapsed="true">
-    <Position X="24.5" Y="2.5" Width="1.5" />
+    <Position X="39.25" Y="3.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAwAAAAAACAAEQAAAFACAAAAIABAgAAAAxADAAAhiiI=</HashCode>
+      <HashCode>AAwAAAAAACAAEQAAAFACAAAAIABAgQAAAxADAAAhiiI=</HashCode>
       <FileName>App.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="BounceBall" Collapsed="true">
-    <Position X="17.5" Y="5.25" Width="1.5" />
+    <Position X="32.25" Y="6.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AEAAAAAAAABABAAAAAAAAAAEAAAAAQAAABACAAAAAAA=</HashCode>
       <FileName>BounceBall.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="BowlingBall" Collapsed="true">
-    <Position X="18.5" Y="3.75" Width="1.5" />
+    <Position X="33.25" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAwAAABIAAQBBAAUAMAAAAAECABAAgAAgRACAAYAARA=</HashCode>
       <FileName>BowlingBall.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Buff" Collapsed="true">
-    <Position X="11.5" Y="9.5" Width="1.5" />
+    <Position X="26.25" Y="10.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>BAQAQAAYAAAAhAAAAAAAAAAAAAAAAAEAAAAAAAUAAAA=</HashCode>
       <FileName>Buff.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="BuffManager" Collapsed="true">
-    <Position X="26.25" Y="2.5" Width="1.5" />
+    <Position X="41" Y="3.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAQAAAAAAAAAAAAAAgAEAAAAAAAAAAAAAAABVAAAA=</HashCode>
       <FileName>BuffManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Button" Collapsed="true">
-    <Position X="28" Y="2.5" Width="1.5" />
+    <Position X="42.75" Y="3.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQJABAICAAAECABAAFAAAAQACDAAACAABACAAAAAIA=</HashCode>
       <FileName>Button.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Character" Collapsed="true">
-    <Position X="10.75" Y="3.75" Width="1.5" />
+    <Position X="25.5" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAIAA=</HashCode>
       <FileName>Character.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CollisionManager" Collapsed="true">
-    <Position X="29.75" Y="2.5" Width="1.5" />
+    <Position X="44.5" Y="3.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AABAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAIAAA=</HashCode>
       <FileName>CollisionManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="CurveBall" Collapsed="true">
-    <Position X="19.75" Y="5.25" Width="1.5" />
+    <Position X="34.5" Y="6.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAABAAAAAAAAACEAAAAAQAAAAACAAAAAAA=</HashCode>
       <FileName>CurveBall.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="FontManager" Collapsed="true">
-    <Position X="31.5" Y="2.5" Width="1.5" />
+    <Position X="46.25" Y="3.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAABAAAAAAAAAAAABAEAAAAAAAABBAAA=</HashCode>
       <FileName>FontManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GameHUD" Collapsed="true">
-    <Position X="24.5" Y="3.5" Width="1.5" />
+    <Position X="39.25" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>BEAAoABAAAgAAgABEgAAAAAAAABAAABAAFACAQAAAAQ=</HashCode>
       <FileName>GameHUD.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GameInput" Collapsed="true">
-    <Position X="26.25" Y="3.5" Width="1.5" />
+    <Position X="41" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AEQAgIAABAQAAYAAAAAEAQBAQAAAAAAAAAICAAAAkAA=</HashCode>
       <FileName>GameInput.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GameObject" Collapsed="true">
-    <Position X="16.25" Y="2.5" Width="1.5" />
+    <Position X="31" Y="3.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>ABQAAAAAAAAAACAAAAAAAAAQAABAAAAAIBACAAAAYAA=</HashCode>
       <FileName>GameObject.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GameScene" Collapsed="true">
-    <Position X="12.75" Y="6.5" Width="1.5" />
+    <Position X="27.5" Y="7.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAIAAAAAAAAAAABAAAAABAAAACABACAAAAAAE=</HashCode>
       <FileName>GameScene.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GameTime" Collapsed="true">
-    <Position X="28" Y="3.5" Width="1.5" />
+    <Position X="42.75" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAEgAAQAAAAQAAEAAAAAAAAAAAAQQAAAACAAAAAAA=</HashCode>
       <FileName>GameTime.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="GraphicEngine" Collapsed="true">
-    <Position X="29.75" Y="3.5" Width="1.5" />
+    <Position X="44.5" Y="4.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAABAAAAAABgCAAAAAAI=</HashCode>
+      <HashCode>AAQAAAAAAAAAAAAAAIAAAAAAAABAAAAAABgCAAAAAAI=</HashCode>
       <FileName>GraphicEngine.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Gun" Collapsed="true">
-    <Position X="31.5" Y="3.5" Width="1.5" />
+    <Position X="46.25" Y="4.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAEAAAAABAAAFAAAAAAAIAAAAAAAAAAACAAAAAAgAAA=</HashCode>
       <FileName>Gun.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="InvincibleBuff" Collapsed="true">
-    <Position X="10.25" Y="10.75" Width="1.5" />
+    <Position X="25" Y="11.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAAAAAA=</HashCode>
       <FileName>InvincibleBuff.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Item" Collapsed="true">
-    <Position X="13" Y="3.75" Width="1.5" />
+    <Position X="27.75" Y="4.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAIAAAIAAAAAAAAAAAAAAAACBAAwEQgBACAAAAAAA=</HashCode>
       <FileName>Item.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PauseMenu" Collapsed="true">
-    <Position X="24.5" Y="4.5" Width="1.5" />
+    <Position X="39.25" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>IAQAAAAAAAEAIACAAACCAAAAAABAAACAABBCAACAQAg=</HashCode>
       <FileName>PauseMenu.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="Player" Collapsed="true">
-    <Position X="10.75" Y="5.25" Width="1.5" />
+    <Position X="25.5" Y="6.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AASEgAACAAgIAAAAAAAAABAACIBAhAAAAFACQAAAAEA=</HashCode>
       <FileName>Player.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="ResourceManager" Collapsed="true">
-    <Position X="26.25" Y="4.5" Width="1.5" />
+    <Position X="41" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAEAAAAAAAAQAAACAAIAAAAAABAAAEAgAACAAQAEAg=</HashCode>
       <FileName>ResourceManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SceneBegin" Collapsed="true">
-    <Position X="10.5" Y="7.75" Width="1.5" />
+    <Position X="25.25" Y="8.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAABAAAAAAAAAACAAAAAABAAACAADAKAAAAAAA=</HashCode>
       <FileName>SceneBegin.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="ScenePlay" Collapsed="true">
-    <Position X="12.75" Y="7.75" Width="1.5" />
+    <Position X="27.5" Y="8.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>BIYAAAEIQAAAAkBAEgAMAwAAKABAAQAAQBQCAAAIAQA=</HashCode>
       <FileName>ScenePlay.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SceneResult" Collapsed="true">
-    <Position X="15" Y="7.75" Width="1.5" />
+    <Position X="29.75" Y="8.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAIAAAAAAAAACAAACAAAAEIABAAAAAADBCAAAAAAA=</HashCode>
       <FileName>SceneResult.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SettingsMenu" Collapsed="true">
-    <Position X="28" Y="4.5" Width="1.5" />
+    <Position X="42.75" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>IARAAAABAAABoEAARASAAAAAAABBABAAgBAGAACAQAg=</HashCode>
       <FileName>SettingsMenu.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="ShootEffect" Collapsed="true">
-    <Position X="29.75" Y="4.5" Width="1.5" />
+    <Position X="44.5" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAAAAABAAAAAAAAAAQAAAAAAAAgBAAAAAAAAQ=</HashCode>
       <FileName>ShootEffect.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SoundManager" Collapsed="true">
-    <Position X="31.5" Y="4.5" Width="1.5" />
+    <Position X="46.25" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>QAAAgAAAAAAABABEAAAAABAAAAwAAAAAoAADAgAAAAA=</HashCode>
       <FileName>SoundManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SpawnManager" Collapsed="true">
-    <Position X="24.5" Y="5.5" Width="1.5" />
+    <Position X="39.25" Y="6.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>gCxAAAEAACAGAAAAAAACAAAAAAAAAEAAAAACABAAgAA=</HashCode>
       <FileName>SpawnManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="SpeedBuff" Collapsed="true">
-    <Position X="12.5" Y="10.75" Width="1.5" />
+    <Position X="27.25" Y="11.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAIAAAEAAAAAAAQAAAA=</HashCode>
       <FileName>SpeedBuff.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="StraightBall" Collapsed="true">
-    <Position X="22" Y="5.25" Width="1.5" />
+    <Position X="36.75" Y="6.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAABAAAAAAAAAAEAAAAAQAAAAACAAAAAAA=</HashCode>
       <FileName>StraightBall.h</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TextureManager" Collapsed="true">
-    <Position X="26.25" Y="5.5" Width="1.5" />
+    <Position X="41" Y="6.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAgAAAAAAAAABAAAAAAAAAAAgAAAAAAAAAAAAAAAg=</HashCode>
       <FileName>TextureManager.h</FileName>
     </TypeIdentifier>
   </Class>
   <Enum Name="BallState" Collapsed="true">
-    <Position X="24.5" Y="6.75" Width="1.5" />
+    <Position X="39.25" Y="7.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAQAAAAAAgAAAAAAAAAAAAAAAAAAAAAIA=</HashCode>
       <FileName>BowlingBall.h</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="BuffType" Collapsed="true">
-    <Position X="26.25" Y="6.75" Width="1.5" />
+    <Position X="41" Y="7.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Buff.h</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="GAME_PHASE" Collapsed="true">
-    <Position X="29.75" Y="6.75" Width="1.5" />
+    <Position X="44.5" Y="7.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAgAAAAAAAAAAAAAAAAAgAAAAAAAAEAAAAAA=</HashCode>
       <FileName>GameScene.h</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="ItemType" Collapsed="true">
-    <Position X="31.5" Y="6.75" Width="1.5" />
+    <Position X="46.25" Y="7.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>ACAAAAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Item.h</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="PauseAction" Collapsed="true">
-    <Position X="24.5" Y="7.5" Width="1.5" />
+    <Position X="39.25" Y="8.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>EAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAkAAAA=</HashCode>
       <FileName>PauseMenu.h</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="TextureType" Collapsed="true">
-    <Position X="28" Y="7.5" Width="1.5" />
+    <Position X="42.75" Y="8.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>ESggAAAAAAAAEAABAAFAAKAAIAIEAEEAgABgKQIBAAA=</HashCode>
+      <HashCode>ESggAAAAAAAAEAABAAFAAKAAIAIEAEEAgABgKAIBAAA=</HashCode>
       <FileName>ResourceType.h</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="SoundType" Collapsed="true">
-    <Position X="26.25" Y="7.5" Width="1.5" />
+    <Position X="41" Y="8.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAACgAAAAAACAQAAAAAAAEAAAAAAAAAAAAAAAAAAABA=</HashCode>
+      <HashCode>AAACgAAAAAAAAQAAAAAAAEAAAAAAAAAAAAAAAAAAABA=</HashCode>
       <FileName>ResourceType.h</FileName>
     </TypeIdentifier>
   </Enum>
   <Enum Name="FontType" Collapsed="true">
-    <Position X="28" Y="6.75" Width="1.5" />
+    <Position X="42.75" Y="7.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAgAAAAAAAAAAAQIAAAAAAAAAAAAAAA=</HashCode>
       <FileName>ResourceType.h</FileName>
