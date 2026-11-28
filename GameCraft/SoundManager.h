@@ -15,8 +15,17 @@ public:
 
     bool IsPlaying(SoundType type) const;
 
+    void SetBGMEnabled(bool enabled);
+    void SetSFXEnabled(bool enabled);
+
+    bool IsBGMEnabled() const;
+    bool IsSFXEnabled() const;
+
     void ReleaseAll();
 
 private:
     std::unordered_map<SoundType, int> m_sounds{};
+
+    bool m_isBGMEnabled{ true };
+    bool m_isSFXEnabled{ true };
 };

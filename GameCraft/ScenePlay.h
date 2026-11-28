@@ -6,6 +6,7 @@
 #include "Item.h"
 #include "ShootEffect.h"
 #include "GameHUD.h"
+#include "PauseMenu.h"
 #include <vector>
 #include <memory>
 
@@ -27,12 +28,14 @@ private:
     void RenderItems();
 
     void HandleShoot();
+    void HandlePause();
 
 private:
     Player m_player{};
     SpawnManager m_spawnManager{};
     ShootEffect m_shootEffect{};
     GameHUD m_gameHUD{};
+    PauseMenu m_pauseMenu{};
 
     std::vector<std::unique_ptr<BowlingBall>> m_balls{};
     std::vector<std::unique_ptr<Item>> m_items{};
@@ -46,6 +49,4 @@ private:
 
     float m_survivalTime{};
     int m_score{};
-
-    bool m_isPaused{};
 };

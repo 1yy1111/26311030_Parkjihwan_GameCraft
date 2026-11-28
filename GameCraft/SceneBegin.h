@@ -1,6 +1,7 @@
 #pragma once
 #include "GameScene.h"
-#include <string>
+#include "Button.h"
+#include "SettingsMenu.h"
 
 class SceneBegin : public GameScene
 {
@@ -12,8 +13,10 @@ public:
 
 private:
     int m_txTitle{ -1 };
-    std::string m_startText{ "PRESS ENTER TO START" };
 
-    long long m_blinkTimer{};
-    bool m_isTextVisible {};
+    Button m_startButton{};
+    Button m_menuButton{};
+    Button m_exitButton{};
+
+    SettingsMenu m_settingsMenu{};
 };

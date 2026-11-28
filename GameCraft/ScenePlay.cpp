@@ -21,7 +21,6 @@ int ScenePlay::Init()
 
     m_isCollision = false;
     m_collisionTimer = 0.0f;
-    m_isPaused = false;
 
     m_balls.clear();
     m_items.clear();
@@ -45,7 +44,7 @@ int ScenePlay::Init()
     const SoundManager& soundManager = resourceManager.GetSoundManager();
     const FontManager& fontManager = resourceManager.GetFontManager();
 
-    // 필드 아이템 텍스처 가져오기
+    // 필드 아이템 텍스처
     m_txSpeedItem = textureManager.Get(TextureType::SpeedItem);
     m_txInvincibleItem = textureManager.Get(TextureType::InvincibleItem);
     m_txAmmoItem = textureManager.Get(TextureType::AmmoItem);
@@ -59,6 +58,12 @@ int ScenePlay::Init()
 
     // HUD 초기화
     if (0 > m_gameHUD.Init(textureManager, fontManager))
+    {
+        return -1;
+    }
+
+    // 일시정지 메뉴 초기화
+    if (0 > m_pauseMenu.Init(textureManager, fontManager))
     {
         return -1;
     }
@@ -89,6 +94,7 @@ void ScenePlay::Destroy()
     m_player.Destroy();
     m_shootEffect.Reset();
     m_gameHUD.Destroy();
+    m_pauseMenu.Destroy();
 
     m_txSpeedItem = -1;
     m_txInvincibleItem = -1;
@@ -99,14 +105,19 @@ void ScenePlay::Destroy()
 
 int ScenePlay::Update()
 {
-    // ESC로 일시정지 및 재개
-    if (!m_isCollision && GetGameInput()->IsEscPressed())
+    // 일시정지 상태에서는 메뉴만 업데이트
+    if (m_pauseMenu.IsOpen())
     {
-        m_isPaused = !m_isPaused;
+        HandlePause();
+
+        return 0;
     }
 
-    if (m_isPaused)
+    // ESC로 일시정지
+    if (!m_isCollision && GetGameInput()->IsEscPressed())
     {
+        m_pauseMenu.Open();
+
         return 0;
     }
 
@@ -197,21 +208,24 @@ int ScenePlay::Render()
     // 점수 및 아이템 UI
     m_gameHUD.Render(m_score, m_player);
 
-    // 일시정지 UI
-    if (m_isPaused)
+    // 일시정지 메뉴
+    if (m_pauseMenu.IsOpen())
     {
-        RECT panelSource{ 0, 0, 1, 1 };
-        VEC2 panelPos{ 262.0f, 190.0f };
-        VEC2 panelScale{ 500.0f, 220.0f };
+        // 게임 화면 어둡게 처리
+        RECT source{ 0, 0, 1, 1 };
 
-        g2_Draw2D(m_txBg, &panelSource, &panelPos, &panelScale,
-            nullptr, 0.0f, 0xD9101827, true);
+        VEC2 position{ 0.0f, 0.0f };
 
-        g2_FontDrawText(m_font, { 425, 240 }, 0xFFFFE7B0,
-            "PAUSED");
+        VEC2 scale
+        {
+            static_cast<float>(g2_GetScnW()),
+            static_cast<float>(g2_GetScnH())
+        };
 
-        g2_FontDrawText(m_font, { 310, 330 }, 0xFFFFFFFF,
-            "PRESS ESC TO RESUME");
+        g2_Draw2D(m_txBg, &source, &position, &scale,
+            nullptr, 0.0f, 0x80000000, true);
+
+        m_pauseMenu.Render();
     }
 
     return 0;
@@ -398,7 +412,7 @@ void ScenePlay::HandleShoot()
         return;
     }
 
-    // 사격 이펙트 시작
+    // 사격 이펙트
     m_shootEffect.Play(m_player.GetCenterX(), m_player.GetPosY() + SHOOT_OFFSET_Y);
 
     const SoundManager& soundManager = g_pApp->GetResourceManager().GetSoundManager();
@@ -421,5 +435,32 @@ void ScenePlay::HandleShoot()
     if (isHit)
     {
         soundManager.Play(SoundType::BallDestroy);
+    }
+}
+
+void ScenePlay::HandlePause()
+{
+    SoundManager& soundManager = g_pApp->GetResourceManager().GetSoundManager();
+
+    PauseAction action = m_pauseMenu.Update(soundManager);
+
+    switch (action)
+    {
+    case PauseAction::Resume:
+        m_pauseMenu.Close();
+        break;
+
+    case PauseAction::Restart:
+        m_pauseMenu.Close();
+        g_pApp->ChangeScene(SCENE_PLAY);
+        break;
+
+    case PauseAction::Title:
+        m_pauseMenu.Close();
+        g_pApp->ChangeScene(SCENE_BEGIN);
+        break;
+
+    case PauseAction::None:
+        break;
     }
 }

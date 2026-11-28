@@ -5,9 +5,11 @@ enum class TextureType
     Background,
     TitleLogo,
 
+    // Player
     Player,
     PlayerGun,
 
+    // BowlingBall
     StraightBallRoll,
     StraightBallDestroy,
 
@@ -20,9 +22,28 @@ enum class TextureType
     BounceBallRoll,
     BounceBallDestroy,
 
+    // Item
     SpeedItem,
     InvincibleItem,
-    AmmoItem
+    AmmoItem,
+
+    // Button
+    ButtonStart,
+    ButtonMenu,
+    ButtonBack,
+    ButtonResume,
+    ButtonRestart,
+    ButtonTitle,
+    ButtonExit,
+
+    // Sound Button
+    ButtonOnSelected,
+    ButtonOnUnselected,
+    ButtonOffSelected,
+    ButtonOffUnselected,
+
+    // Panel
+    MenuPanel
 };
 
 enum class SoundType
@@ -38,5 +59,6 @@ enum class SoundType
 enum class FontType
 {
     Normal,
-    Score
+    Score,
+    ResultTitle
 };
