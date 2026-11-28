@@ -15,14 +15,14 @@ App::App()
     m_pGameInput = new GameInput;
 
     m_sceneList.push_back(new SceneBegin);
-    m_sceneList.push_back(new ScenePlay); 
-    m_sceneList.push_back(new SceneResult); 
-
-    m_pGameScene = m_sceneList[m_sceneCurrent];
+    m_sceneList.push_back(new ScenePlay);
+    m_sceneList.push_back(new SceneResult);
 }
 
 App::~App()
 {
+    Destroy();
+
     if (this == g_pApp)
     {
         g_pApp = nullptr;
@@ -31,7 +31,7 @@ App::~App()
 
 int App::Init()
 {
-    // glc2d 초기화
+    // 그래픽 엔진 초기화
     if (0 > m_graphicEngine.Init(m_gameWin))
     {
         return -1;
@@ -42,24 +42,23 @@ int App::Init()
     // 리소스 초기화
     if (0 > m_resourceManager.Init())
     {
-        Destroy();
         return -2;
     }
 
-    // GameTime 초기화
+    // 게임 시간 초기화
     m_gameTime.Init();
 
-    // GameInput 초기화
+    // 입력 관리자 초기화
     if (0 > m_pGameInput->Init())
     {
-        Destroy();
         return -3;
     }
 
-    // GameScene 초기화
+    // 시작 Scene 설정 및 초기화
+    m_pGameScene = m_sceneList[m_sceneCurrent];
+
     if (0 > m_pGameScene->Init())
     {
-        Destroy();
         return -4;
     }
 
@@ -68,12 +67,14 @@ int App::Init()
 
 void App::Destroy()
 {
+    // 현재 Scene 해제
     if (nullptr != m_pGameScene)
     {
         m_pGameScene->Destroy();
         m_pGameScene = nullptr;
     }
 
+    // 전체 Scene 객체 해제
     for (GameScene* pScene : m_sceneList)
     {
         delete pScene;
@@ -81,14 +82,17 @@ void App::Destroy()
 
     m_sceneList.clear();
 
+    // 입력 관리자 해제
     if (nullptr != m_pGameInput)
     {
         delete m_pGameInput;
         m_pGameInput = nullptr;
     }
 
+    // 리소스 해제
     m_resourceManager.Destroy();
 
+    // 그래픽 엔진 해제
     m_graphicEngine.Destroy();
 }
 
@@ -109,16 +113,16 @@ int App::Update()
         }
     }
 
-    // GameTime 업데이트
+    // 게임 시간 갱신
     m_gameTime.Update();
 
-    // GameInput 업데이트
+    // 입력 갱신
     if (0 > m_pGameInput->Update())
     {
         return -1;
     }
 
-    // GameScene 업데이트
+    // 현재 Scene 갱신
     if (0 > m_pGameScene->Update())
     {
         return -1;
@@ -129,21 +133,12 @@ int App::Update()
 
 int App::Render()
 {
-    if (0 > m_pGameScene->Render())
-    {
-        return -1;
-    }
-
-    return 0;
+    return m_pGameScene->Render();
 }
 
 int App::Run()
 {
-    m_graphicEngine.Run();
-
-    Destroy();
-
-    return 0;
+    return m_graphicEngine.Run();
 }
 
 void App::RequestExit()
@@ -160,6 +155,11 @@ void App::ChangeScene(GAME_PHASE nextScene)
 long long App::GetDeltaTime() const
 {
     return m_gameTime.GetDeltaTime();
+}
+
+float App::GetDeltaSeconds() const
+{
+    return m_gameTime.GetDeltaSeconds();
 }
 
 void App::SetFinalScore(int score)

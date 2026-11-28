@@ -2,18 +2,14 @@
 
 int main()
 {
-    App app;
+    App app{};
 
-    if (0 > g_pApp->Init())
+    int result = app.Init();
+
+    if (0 > result)
     {
-        return 0;
+        return result;
     }
 
-    auto hr = g_pApp->Run();
-    //hr
-    {
-        // 빠져나왔을 때 로그
-    }
-
-    return 0;
+    return app.Run();
 }

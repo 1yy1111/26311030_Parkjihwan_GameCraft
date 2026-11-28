@@ -198,14 +198,12 @@ void SpawnManager::UpdateItemSpawn(float deltaTime)
 
     m_itemSpawnTimer += deltaTime;
 
-    // 천장 도달 시 확정 생성
     if (ITEM_PITY_TIME <= m_itemSpawnTimer)
     {
         m_canSpawnItem = true;
         return;
     }
 
-    // 프레임 시간에 따른 생성 확률
     float spawnChance = 1.0f - std::pow(1.0f - ITEM_SPAWN_CHANCE, deltaTime);
 
     std::bernoulli_distribution randomSpawn{ spawnChance };

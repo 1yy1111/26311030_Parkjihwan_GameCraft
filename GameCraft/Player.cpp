@@ -65,7 +65,7 @@ void Player::Destroy()
 
 int Player::Update()
 {
-    float deltaTime{ g_pApp->GetDeltaTime() / 1000.0f };
+    float deltaTime = g_pApp->GetDeltaSeconds();
 
     m_buffManager.Update(deltaTime);
 

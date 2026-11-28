@@ -10,50 +10,54 @@ class GameInput;
 class App
 {
 public:
-	App();
-	virtual ~App();
+    App();
+    virtual ~App();
 
-	int Init();
-	void Destroy();
-	int Update();
-	int Render();
+    int Init();
+    void Destroy();
 
-	int Run();
-	void RequestExit();
+    int Update();
+    int Render();
 
-public:
-	void ChangeScene(GAME_PHASE nextScene);
-	long long GetDeltaTime() const;
+    int Run();
+    void RequestExit();
 
-	void SetFinalScore(int score);
-	int GetFinalScore() const;
+    void ChangeScene(GAME_PHASE nextScene);
 
-	ResourceManager& GetResourceManager();
-	const ResourceManager& GetResourceManager() const;
+    long long GetDeltaTime() const;
+    float GetDeltaSeconds() const;
+
+    void SetFinalScore(int score);
+    int GetFinalScore() const;
+
+    ResourceManager& GetResourceManager();
+    const ResourceManager& GetResourceManager() const;
 
 protected:
-	GraphicEngine::GAME_WINDOW m_gameWin
-	{
-		120, 50,
-		1024, 600,
-		"GameTitle",
-		true,
-		1.0f
-	};
+    GraphicEngine::GAME_WINDOW m_gameWin
+    {
+        120, 50,
+        1024, 600,
+        "Last Pin",
+        true,
+        1.0f
+    };
 
-	GraphicEngine	m_graphicEngine{};
-	ResourceManager m_resourceManager{};
-	GameTime		m_gameTime		 {};
-	GameInput*		m_pGameInput	 {};
+    GraphicEngine m_graphicEngine{};
+    ResourceManager m_resourceManager{};
+    GameTime m_gameTime{};
 
-	std::vector<GameScene*> m_sceneList;
-	GameScene* m_pGameScene		{};
-	bool       m_sceneChanged	{};
-	GAME_PHASE m_sceneCurrent{ SCENE_BEGIN };
-	GAME_PHASE m_sceneNext		{};
+    GameInput* m_pGameInput{};
 
-	int m_finalScore			{};
+    std::vector<GameScene*> m_sceneList{};
+    GameScene* m_pGameScene{};
 
+    bool m_sceneChanged{};
+
+    GAME_PHASE m_sceneCurrent{ SCENE_BEGIN };
+    GAME_PHASE m_sceneNext{ SCENE_BEGIN };
+
+    int m_finalScore{};
 };
 
 extern App* g_pApp;

@@ -121,7 +121,7 @@ int ScenePlay::Update()
         return 0;
     }
 
-    float deltaTime{ g_pApp->GetDeltaTime() / 1000.0f };
+    float deltaTime = g_pApp->GetDeltaSeconds();
 
     m_shootEffect.Update(deltaTime);
 

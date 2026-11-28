@@ -47,10 +47,7 @@ void Item::Destroy()
 
 int Item::Update()
 {
-    float deltaTime
-    {
-        g_pApp->GetDeltaTime() / 1000.0f
-    };
+    float deltaTime = g_pApp->GetDeltaSeconds();
 
     m_posY += m_speed * deltaTime;
 

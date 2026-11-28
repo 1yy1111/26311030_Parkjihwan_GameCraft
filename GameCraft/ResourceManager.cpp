@@ -60,8 +60,7 @@ int ResourceManager::LoadTextures()
     }
 
     // 플레이어
-    if (0 > m_textureManager.Load(TextureType::Player, "resource/Texture/Player/pin.png") ||
-        0 > m_textureManager.Load(TextureType::PlayerGun, "resource/Texture/Player/pin_gun.png"))
+    if (0 > m_textureManager.Load(TextureType::PlayerGun, "resource/Texture/Player/pin_gun.png"))
     {
         return -1;
     }
@@ -99,17 +98,17 @@ int ResourceManager::LoadTextures()
         return -1;
     }
 
-    // 메뉴 패널
-    if (0 > m_textureManager.Load(TextureType::MenuPanel, "resource/Texture/Ui/Panel/menu_panel.png"))
-    {
-        return -1;
-    }
-
     // 사운드 설정 버튼
     if (0 > m_textureManager.Load(TextureType::ButtonOnSelected, "resource/Texture/Ui/Button/btn_on_selected.png") ||
         0 > m_textureManager.Load(TextureType::ButtonOnUnselected, "resource/Texture/Ui/Button/btn_on_unselected.png") ||
         0 > m_textureManager.Load(TextureType::ButtonOffSelected, "resource/Texture/Ui/Button/btn_off_selected.png") ||
         0 > m_textureManager.Load(TextureType::ButtonOffUnselected, "resource/Texture/Ui/Button/btn_off_unselected.png"))
+    {
+        return -1;
+    }
+
+    // 메뉴 패널
+    if (0 > m_textureManager.Load(TextureType::MenuPanel, "resource/Texture/Ui/Panel/menu_panel.png"))
     {
         return -1;
     }
@@ -126,13 +125,14 @@ int ResourceManager::LoadTextures()
 
 int ResourceManager::LoadSounds()
 {
+    // 배경 음악
     if (0 > m_soundManager.Load(SoundType::BGM, "resource/Sound/BGM/bgm_play.mp3"))
     {
         return -1;
     }
 
-    if (0 > m_soundManager.Load(SoundType::GameStart, "resource/Sound/SFX/game_start.mp3") ||
-        0 > m_soundManager.Load(SoundType::GameOver, "resource/Sound/SFX/game_over.mp3") ||
+    // 효과음
+    if (0 > m_soundManager.Load(SoundType::GameOver, "resource/Sound/SFX/game_over.mp3") ||
         0 > m_soundManager.Load(SoundType::ItemPickup, "resource/Sound/SFX/item_pickup.mp3") ||
         0 > m_soundManager.Load(SoundType::GunShoot, "resource/Sound/SFX/gun_shoot.mp3") ||
         0 > m_soundManager.Load(SoundType::BallDestroy, "resource/Sound/SFX/ball_destroy.mp3"))

@@ -6,7 +6,6 @@ enum class TextureType
     TitleLogo,
 
     // Player
-    Player,
     PlayerGun,
 
     // BowlingBall
@@ -53,7 +52,6 @@ enum class TextureType
 enum class SoundType
 {
     BGM,
-    GameStart,
     GameOver,
     ItemPickup,
     GunShoot,

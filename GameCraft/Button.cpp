@@ -107,7 +107,7 @@ void Button::Render() const
 
 void Button::SetTexture(int textureId)
 {
-    if (0 > textureId || m_textureId == textureId)
+    if (0 > textureId || textureId == m_textureId)
     {
         return;
     }
