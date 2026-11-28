@@ -78,3 +78,13 @@ int GameInput::GetMouseEvent(int nMouse) const
 {
 	return g2_GetMouseEvent(nMouse);
 }
+
+float GameInput::GetMouseX() const
+{
+	return static_cast<float>(g2_GetMouseX());
+}
+
+float GameInput::GetMouseY() const
+{
+	return static_cast<float>(g2_GetMouseY());
+}

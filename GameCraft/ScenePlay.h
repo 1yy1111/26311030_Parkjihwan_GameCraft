@@ -23,6 +23,7 @@ private:
     int SpawnItem();
     int UpdateItems();
     void RenderItems();
+    void HandleShoot();
 
 private:
     Player m_player{};
@@ -48,4 +49,7 @@ private:
     int m_itemPickupSound{ -1 };
 
     bool m_isPaused{};
+
+    int m_txGunItem{ -1 };
+    int m_gunShootSound{ -1 };
 };

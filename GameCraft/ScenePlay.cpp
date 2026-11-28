@@ -4,8 +4,10 @@
 #include "GameInput.h"
 #include "SpeedBuff.h"
 #include "InvincibleBuff.h"
+
 #include <algorithm>
 #include <glc2d.h>
+#include <iterator>
 
 int ScenePlay::Init()
 {
@@ -52,6 +54,14 @@ int ScenePlay::Init()
     m_itemPickupSound = g2_SoundLoad("resource/Sound/SFX/item_pickup.mp3");
 
     if (0 > m_gameOverSound || 0 > m_itemPickupSound)
+    {
+        return -1;
+    }
+
+    m_txGunItem = g2_TextureLoad("resource/Texture/Item/item_gun.png", 0);
+    m_gunShootSound = g2_SoundLoad("resource/Sound/SFX/gun_shoot.mp3");
+
+    if (0 > m_txGunItem || 0 > m_gunShootSound)
     {
         return -1;
     }
@@ -117,6 +127,18 @@ void ScenePlay::Destroy()
     {
         g2_SoundRelease(m_itemPickupSound);
         m_itemPickupSound = -1;
+    }
+
+    if (0 <= m_txGunItem)
+    {
+        g2_TextureRelease(m_txGunItem);
+        m_txGunItem = -1;
+    }
+
+    if (0 <= m_gunShootSound)
+    {
+        g2_SoundRelease(m_gunShootSound);
+        m_gunShootSound = -1;
     }
 }
 
@@ -197,7 +219,10 @@ int ScenePlay::Update()
         m_spawnManager.ResetItemSpawnTimer();
     }
 
-    // 공과 아이템 갱신
+    // 사격 처리
+    HandleShoot();
+
+    // 공 업데이트 및 충돌 처리
     if (0 > UpdateBalls())
     {
         return -1;
@@ -284,6 +309,22 @@ int ScenePlay::Render()
             "%.1fs",
             buffManager.GetRemainingTime(BuffType::Invincible)
         );
+
+        if (m_player.GetGun().CanShoot())
+        {
+            VEC2 itemPos{ 745.0f, 20.0f };
+            VEC2 itemScale{ 0.5f, 0.5f };
+
+            g2_Draw2D(m_txGunItem, nullptr, &itemPos, &itemScale);
+
+            g2_FontDrawText(
+                m_scoreFont,
+                { 745, 90 },
+                0xFFFFFFFF,
+                "AMMO %d",
+                m_player.GetGun().GetAmmo()
+            );
+        }
     }
 
     return 0;
@@ -384,6 +425,10 @@ int ScenePlay::SpawnItem()
         item->SetTexture(m_txInvincibleItem);
         break;
 
+    case ItemType::Gun:
+        item->SetTexture(m_txGunItem);
+        break;
+
     default:
         return -1;
     }
@@ -419,11 +464,15 @@ int ScenePlay::UpdateItems()
                     switch (item->GetType())
                     {
                     case ItemType::Speed:
-                        m_player.GetBuffManager().AddBuff( std::make_unique<SpeedBuff>() );
+                        m_player.GetBuffManager().AddBuff(std::make_unique<SpeedBuff>());
                         break;
 
                     case ItemType::Invincible:
-                        m_player.GetBuffManager().AddBuff( std::make_unique<InvincibleBuff>() );
+                        m_player.GetBuffManager().AddBuff(std::make_unique<InvincibleBuff>());
+                        break;
+
+                    case ItemType::Gun:
+                        m_player.GetGun().Reload();
                         break;
 
                     default:
@@ -451,5 +500,33 @@ void ScenePlay::RenderItems()
     for (auto& item : m_items)
     {
         item->Render();
+    }
+}
+
+void ScenePlay::HandleShoot()
+{
+    if (!GetGameInput()->IsShootPressed())
+    {
+        return;
+    }
+
+    if (!m_player.GetGun().Shoot())
+    {
+        return;
+    }
+
+    g2_SoundReset(m_gunShootSound);
+    g2_SoundPlay(m_gunShootSound);
+
+    float mouseX = GetGameInput()->GetMouseX();
+    float mouseY = GetGameInput()->GetMouseY();
+
+    for (auto iter = m_balls.rbegin(); iter != m_balls.rend(); ++iter)
+    {
+        if (CollisionManager::CheckMouseBall(mouseX, mouseY, **iter))
+        {
+            m_balls.erase(std::prev(iter.base()));
+            break;
+        }
     }
 }

@@ -15,23 +15,22 @@ namespace
 int Player::Init()
 {
     m_txPlayer = g2_TextureLoad("resource/Texture/Player/pin.png", 0);
+    m_txPlayerGun = g2_TextureLoad("resource/Texture/Player/pin_gun.png", 0);
 
-    if (0 > m_txPlayer)
+    if (0 > m_txPlayer || 0 > m_txPlayerGun)
     {
         return -1;
     }
 
     m_scale = 0.7f;
 
-    float playerWidth
-    {
-        g2_TextureWidth(m_txPlayer) * m_scale
-    };
+    float playerWidth{ g2_TextureWidth(m_txPlayer) * m_scale };
 
     m_posX = (g2_GetScnW() - playerWidth) / 2.0f;
     m_posY = PLAYER_Y;
 
     m_buffManager.Clear();
+    m_gun.Reset();
 
     return 0;
 }
@@ -39,11 +38,18 @@ int Player::Init()
 void Player::Destroy()
 {
     m_buffManager.Clear();
+    m_gun.Reset();
 
     if (0 <= m_txPlayer)
     {
         g2_TextureRelease(m_txPlayer);
         m_txPlayer = -1;
+    }
+
+    if (0 <= m_txPlayerGun)
+    {
+        g2_TextureRelease(m_txPlayerGun);
+        m_txPlayerGun = -1;
     }
 }
 
@@ -93,7 +99,9 @@ int Player::Render()
         color = 0xFFFF0000 | (green << 8) | blue;
     }
 
-    g2_Draw2D(m_txPlayer, nullptr, &position, &scale,
+    int texture{ m_gun.CanShoot() ? m_txPlayerGun : m_txPlayer };
+
+    g2_Draw2D(texture, nullptr, &position, &scale,
         nullptr, 0.0f, color);
 
     return 0;
@@ -107,4 +115,14 @@ BuffManager& Player::GetBuffManager()
 const BuffManager& Player::GetBuffManager() const
 {
     return m_buffManager;
+}
+
+Gun& Player::GetGun()
+{
+    return m_gun;
+}
+
+const Gun& Player::GetGun() const
+{
+    return m_gun;
 }

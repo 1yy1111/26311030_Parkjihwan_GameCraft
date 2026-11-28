@@ -83,3 +83,13 @@ bool CollisionManager::CheckPlayerItem(const Player& player, const Item& item)
     return distanceX <=
         (PLAYER_HIT_RADIUS + ITEM_HIT_RADIUS);
 }
+
+bool CollisionManager::CheckMouseBall(float mouseX, float mouseY, const BowlingBall& ball)
+{
+    float dx{ mouseX - ball.GetPosX() };
+    float dy{ mouseY - ball.GetPosY() };
+
+    float radius{ BALL_FRAME_WIDTH * ball.GetScale() * BALL_HIT_RATIO };
+
+    return dx * dx + dy * dy <= radius * radius;
+}

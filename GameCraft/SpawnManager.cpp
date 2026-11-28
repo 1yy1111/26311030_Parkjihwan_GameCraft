@@ -124,15 +124,21 @@ std::unique_ptr<Item> SpawnManager::CreateItem()
 {
     std::unique_ptr<Item> item = std::make_unique<Item>();
 
-    std::uniform_int_distribution<int> randomType{ 0, 1 };
+    std::uniform_int_distribution<int> randomType{ 0, 2 };
 
-    if (0 == randomType(randomEngine))
+    switch (randomType(randomEngine))
     {
+    case 0:
         item->SetType(ItemType::Speed);
-    }
-    else
-    {
+        break;
+
+    case 1:
         item->SetType(ItemType::Invincible);
+        break;
+
+    case 2:
+        item->SetType(ItemType::Gun);
+        break;
     }
 
     return item;

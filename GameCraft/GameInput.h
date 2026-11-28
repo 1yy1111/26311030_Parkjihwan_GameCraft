@@ -16,6 +16,9 @@ public:
 	int GetKeyState(KEYCODE keyCode) const;
 	int GetMouseEvent(int nMouse) const;
 
+	float GetMouseX() const;
+	float GetMouseY() const;
+
 private:
 	bool m_moveLeft		{};
 	bool m_moveRight	{};

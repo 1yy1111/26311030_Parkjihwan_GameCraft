@@ -137,6 +137,7 @@
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="GameTime.cpp" />
     <ClCompile Include="GraphicEngine.cpp" />
+    <ClCompile Include="Gun.cpp" />
     <ClCompile Include="InvincibleBuff.cpp" />
     <ClCompile Include="Item.cpp" />
     <ClCompile Include="Player.cpp" />
@@ -165,6 +166,7 @@
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="GameTime.h" />
     <ClInclude Include="GraphicEngine.h" />
+    <ClInclude Include="Gun.h" />
     <ClInclude Include="InvincibleBuff.h" />
     <ClInclude Include="Item.h" />
     <ClInclude Include="Player.h" />
