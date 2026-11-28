@@ -3,6 +3,7 @@
 
 class BowlingBall;
 class Item;
+class TextureManager;
 
 class SpawnManager
 {
@@ -14,11 +15,7 @@ public:
     bool CanSpawn() const;
     void ResetSpawnTimer();
 
-    std::unique_ptr<BowlingBall> CreateBall(
-        float survivalTime,
-        int straightTexture,
-        int curveTexture
-    );
+    std::unique_ptr<BowlingBall> CreateBall(float survivalTime, const TextureManager& textureManager);
 
     bool CanSpawnItem() const;
     void ResetItemSpawnTimer();

@@ -2,7 +2,6 @@
 #include "App.h"
 #include <glc2d.h>
 #include <algorithm>
-#include <random>
 
 namespace
 {
@@ -13,6 +12,7 @@ namespace
 
     // 애니메이션 간격 (ms)
     constexpr long long BALL_ANIM_INTERVAL{ 120 };
+    constexpr long long DESTROY_ANIM_INTERVAL{ 60 };
 
     // 볼링공 이동 범위
     constexpr float BALL_START_Y{ 160.0f };
@@ -25,7 +25,7 @@ namespace
 
 int BowlingBall::Init()
 {
-    if (0 > m_txBall)
+    if (0 > m_txBall || 0 > m_txDestroy)
     {
         return -1;
     }
@@ -34,6 +34,8 @@ int BowlingBall::Init()
 
     m_frameIndex = 0;
     m_animTimer = 0;
+
+    m_state = BallState::Rolling;
 
     return 0;
 }
@@ -51,11 +53,31 @@ void BowlingBall::Reset()
 
 int BowlingBall::Update()
 {
-    long long deltaTime{ g_pApp->GetDeltaTime() };
+    long long deltaTime = g_pApp->GetDeltaTime();
 
+    switch (m_state)
+    {
+    case BallState::Rolling:
+        UpdateRolling(deltaTime);
+        break;
+
+    case BallState::Destroying:
+        UpdateDestroying(deltaTime);
+        break;
+
+    case BallState::Destroyed:
+        break;
+    }
+
+    return 0;
+}
+
+void BowlingBall::UpdateRolling(long long deltaTime)
+{
+    // 굴러가기 애니메이션
     m_animTimer += deltaTime;
 
-    if (BALL_ANIM_INTERVAL <= m_animTimer)
+    while (BALL_ANIM_INTERVAL <= m_animTimer)
     {
         m_frameIndex = (m_frameIndex + 1) % BALL_FRAME_COUNT;
         m_animTimer -= BALL_ANIM_INTERVAL;
@@ -80,18 +102,38 @@ int BowlingBall::Update()
 
     progress = std::clamp(progress, 0.0f, 1.0f);
 
-    // 공 종류에 따른 이동 패턴
+    // 공 종류별 좌우 이동
     UpdateMovement(progress);
 
     // 원근감에 따른 크기 변화
     m_scale = BALL_MIN_SCALE
         + (BALL_MAX_SCALE - BALL_MIN_SCALE) * progress;
+}
 
-    return 0;
+void BowlingBall::UpdateDestroying(long long deltaTime)
+{
+    m_animTimer += deltaTime;
+
+    while (DESTROY_ANIM_INTERVAL <= m_animTimer)
+    {
+        ++m_frameIndex;
+        m_animTimer -= DESTROY_ANIM_INTERVAL;
+
+        if (BALL_FRAME_COUNT <= m_frameIndex)
+        {
+            m_state = BallState::Destroyed;
+            return;
+        }
+    }
 }
 
 int BowlingBall::Render()
 {
+    if (BallState::Destroyed == m_state)
+    {
+        return 0;
+    }
+
     RECT source
     {
         m_frameIndex * BALL_FRAME_WIDTH,
@@ -111,14 +153,44 @@ int BowlingBall::Render()
 
     VEC2 scale{ m_scale, m_scale };
 
-    g2_Draw2D(m_txBall, &source, &position, &scale);
+    int texture
+    {
+        BallState::Destroying == m_state
+        ? m_txDestroy : m_txBall
+    };
+
+    g2_Draw2D(texture, &source, &position, &scale);
 
     return 0;
 }
 
-void BowlingBall::SetTexture(int textureId)
+void BowlingBall::SetTextures(int rollTexture, int destroyTexture)
 {
-    m_txBall = textureId;
+    m_txBall = rollTexture;
+    m_txDestroy = destroyTexture;
+}
+
+void BowlingBall::StartDestroy()
+{
+    if (!IsRolling())
+    {
+        return;
+    }
+
+    m_state = BallState::Destroying;
+
+    m_frameIndex = 0;
+    m_animTimer = 0;
+}
+
+bool BowlingBall::IsRolling() const
+{
+    return BallState::Rolling == m_state;
+}
+
+bool BowlingBall::IsDestroyed() const
+{
+    return BallState::Destroyed == m_state;
 }
 
 bool BowlingBall::IsOutOfScreen() const

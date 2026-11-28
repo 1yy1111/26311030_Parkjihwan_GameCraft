@@ -40,9 +40,6 @@ int ScenePlay::Init()
     const FontManager& fontManager = resourceManager.GetFontManager();
 
     // 텍스처 가져오기
-    m_txStraightBall = textureManager.Get(TextureType::StraightBallRoll);
-    m_txCurveBall = textureManager.Get(TextureType::CurveBallRoll);
-
     m_txSpeedItem = textureManager.Get(TextureType::SpeedItem);
     m_txInvincibleItem = textureManager.Get(TextureType::InvincibleItem);
     m_txGunItem = textureManager.Get(TextureType::GunItem);
@@ -50,9 +47,10 @@ int ScenePlay::Init()
     // 폰트 가져오기
     m_scoreFont = fontManager.Get(FontType::Score);
 
-    if (0 > m_txStraightBall || 0 > m_txCurveBall ||
-        0 > m_txSpeedItem || 0 > m_txInvincibleItem ||
-        0 > m_txGunItem || 0 > m_scoreFont)
+    if (0 > m_txSpeedItem ||
+        0 > m_txInvincibleItem ||
+        0 > m_txGunItem ||
+        0 > m_scoreFont)
     {
         return -1;
     }
@@ -75,16 +73,12 @@ int ScenePlay::Init()
     return 0;
 }
 
-
 void ScenePlay::Destroy()
 {
     m_balls.clear();
     m_items.clear();
 
     m_player.Destroy();
-
-    m_txStraightBall = -1;
-    m_txCurveBall = -1;
 
     m_txSpeedItem = -1;
     m_txInvincibleItem = -1;
@@ -299,12 +293,9 @@ int ScenePlay::Render()
 
 int ScenePlay::SpawnBall()
 {
-    std::unique_ptr<BowlingBall> ball
-        = m_spawnManager.CreateBall(
-            m_survivalTime,
-            m_txStraightBall,
-            m_txCurveBall
-        );
+    const TextureManager& textureManager = g_pApp->GetResourceManager().GetTextureManager();
+
+    std::unique_ptr<BowlingBall> ball = m_spawnManager.CreateBall(m_survivalTime, textureManager);
 
     if (!ball)
     {
@@ -347,13 +338,15 @@ int ScenePlay::UpdateBalls()
         }
     }
 
+    // 화면 밖으로 이동하거나 파괴가 완료된 공 제거
     m_balls.erase(
         std::remove_if(
             m_balls.begin(),
             m_balls.end(),
             [](const std::unique_ptr<BowlingBall>& ball)
             {
-                return ball->IsOutOfScreen();
+                return ball->IsDestroyed() ||
+                    (ball->IsRolling() && ball->IsOutOfScreen());
             }
         ),
         m_balls.end()
@@ -490,7 +483,10 @@ void ScenePlay::HandleShoot()
     {
         if (CollisionManager::CheckMouseBall(mouseX, mouseY, **iter))
         {
-            m_balls.erase(std::prev(iter.base()));
+            (*iter)->StartDestroy();
+
+            soundManager.Play(SoundType::BallDestroy);
+
             break;
         }
     }

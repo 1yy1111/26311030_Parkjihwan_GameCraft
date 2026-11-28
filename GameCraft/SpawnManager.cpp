@@ -2,8 +2,9 @@
 #include "BowlingBall.h"
 #include "StraightBall.h"
 #include "CurveBall.h"
-#include <random>
+#include "TextureManager.h"
 #include "Item.h"
+#include <random>
 
 namespace
 {
@@ -76,43 +77,42 @@ void SpawnManager::UpdateSpawnInterval()
 
 }
 
-std::unique_ptr<BowlingBall> SpawnManager::CreateBall(
-    float survivalTime,
-    int straightTexture,
-    int curveTexture)
+std::unique_ptr<BowlingBall> SpawnManager::CreateBall(float survivalTime, const TextureManager& textureManager)
 {
-    // 30초 이전에는 직진만 생성
-    if (survivalTime < 30.0f)
+    int type{};
+
+    // 30초 이후부터 커브 공 등장
+    if (30.0f <= survivalTime)
     {
-        std::unique_ptr<BowlingBall> ball
-            = std::make_unique<StraightBall>();
+        std::uniform_int_distribution<int> randomType{ 0, 1 };
 
-        ball->SetTexture(straightTexture);
-
-        return ball;
+        type = randomType(randomEngine);
     }
 
-    // 30초 이후에는 직진, 커브 같이
-    std::uniform_int_distribution<int> randomType{ 0, 1 };
+    std::unique_ptr<BowlingBall> ball{};
 
-    if (0 == randomType(randomEngine))
+    switch (type)
     {
-        std::unique_ptr<BowlingBall> ball
-            = std::make_unique<StraightBall>();
+    case 0:
+        ball = std::make_unique<StraightBall>();
 
-        ball->SetTexture(straightTexture);
+        ball->SetTextures(
+            textureManager.Get(TextureType::StraightBallRoll),
+            textureManager.Get(TextureType::StraightBallDestroy)
+        );
+        break;
 
-        return ball;
+    case 1:
+        ball = std::make_unique<CurveBall>();
+
+        ball->SetTextures(
+            textureManager.Get(TextureType::CurveBallRoll),
+            textureManager.Get(TextureType::CurveBallDestroy)
+        );
+        break;
     }
-    else
-    {
-        std::unique_ptr<BowlingBall> ball
-            = std::make_unique<CurveBall>();
 
-        ball->SetTexture(curveTexture);
-
-        return ball;
-    }
+    return ball;
 }
 
 bool SpawnManager::CanSpawnItem() const

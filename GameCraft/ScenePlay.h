@@ -37,9 +37,6 @@ private:
     int m_txInvincibleItem  { -1 };
     int m_txGunItem         { -1 };
 
-    int m_txStraightBall    { -1 };
-    int m_txCurveBall       { -1 };
-
     bool m_isCollision      {};
     float m_collisionTimer  {};
 
