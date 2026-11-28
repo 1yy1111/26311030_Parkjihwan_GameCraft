@@ -114,6 +114,13 @@ int ResourceManager::LoadTextures()
         return -1;
     }
 
+    // HUD
+    if (0 > m_textureManager.Load(TextureType::HudScorePanel, "resource/Texture/Ui/HUD/hud_score_panel.png") ||
+        0 > m_textureManager.Load(TextureType::HudItemSlot, "resource/Texture/Ui/HUD/hud_item_slot.png"))
+    {
+        return -1;
+    }
+
     return 0;
 }
 

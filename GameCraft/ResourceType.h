@@ -43,7 +43,11 @@ enum class TextureType
     ButtonOffUnselected,
 
     // Panel
-    MenuPanel
+    MenuPanel,
+
+    // HUD
+    HudScorePanel,
+    HudItemSlot
 };
 
 enum class SoundType
