@@ -14,9 +14,9 @@ namespace
     std::mt19937 randomEngine{ std::random_device{}() };
 
     // 볼링공 등장 시간
-    constexpr float CURVE_UNLOCK_TIME{ 5.0f };
-    constexpr float ZIGZAG_UNLOCK_TIME{ 10.0f };
-    constexpr float BOUNCE_UNLOCK_TIME{ 15.0f };
+    constexpr float CURVE_UNLOCK_TIME{ 10.0f };
+    constexpr float ZIGZAG_UNLOCK_TIME{ 20.0f };
+    constexpr float BOUNCE_UNLOCK_TIME{ 30.0f };
 
     // 볼링공 등장 가중치
     constexpr int STRAIGHT_BALL_WEIGHT{ 10 };
@@ -70,22 +70,22 @@ void SpawnManager::UpdateSpawnInterval()
     float minInterval{};
     float maxInterval{};
 
-    if (m_survivalTime < 5.0f)
+    if (m_survivalTime < CURVE_UNLOCK_TIME)
     {
         minInterval = 0.7f;
         maxInterval = 1.0f;
     }
-    else if (m_survivalTime < 10.0f)
+    else if (m_survivalTime < ZIGZAG_UNLOCK_TIME)
     {
         minInterval = 0.6f;
         maxInterval = 0.9f;
     }
-    else if (m_survivalTime < 15.0f)
+    else if (m_survivalTime < BOUNCE_UNLOCK_TIME)
     {
         minInterval = 0.5f;
         maxInterval = 0.8f;
     }
-    else if (m_survivalTime < 30.0f)
+    else if (m_survivalTime < 45.0f)
     {
         minInterval = 0.4f;
         maxInterval = 0.7f;
