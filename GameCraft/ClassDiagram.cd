@@ -29,7 +29,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="Buff" Collapsed="true">
-    <Position X="2.75" Y="9" Width="1.5" />
+    <Position X="10" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>BAQAQAAYAAAAhAAAAAAAAAAAAAAAAAEAAAAAAAUAAAA=</HashCode>
       <FileName>Buff.h</FileName>
@@ -127,7 +127,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="InvincibleBuff" Collapsed="true">
-    <Position X="1.5" Y="10.25" Width="1.5" />
+    <Position X="8.75" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAAAAAA=</HashCode>
       <FileName>InvincibleBuff.h</FileName>
@@ -211,7 +211,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="SpeedBuff" Collapsed="true">
-    <Position X="3.75" Y="10.25" Width="1.5" />
+    <Position X="11" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAIAAAEAAAAAAAQAAAA=</HashCode>
       <FileName>SpeedBuff.h</FileName>
